@@ -245,6 +245,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <button class="toddler-card" onclick="startToddler('birds')"><span class="picture">🦜</span><strong>Bird Buddies</strong><small>Learn bird names</small></button>
   <button class="toddler-card" onclick="startToddler('fruits')"><span class="picture">🍉</span><strong>Fruit Basket</strong><small>Learn fruit names</small></button>
   <button class="toddler-card" onclick="startToddler('fish')"><span class="picture">🐠</span><strong>Underwater Friends</strong><small>Learn fish names</small></button>
+  <button class="toddler-card" onclick="startToddler('planets')"><span class="picture">🪐</span><strong>Planet Explorer</strong><small>Discover our planets</small></button>
+  <button class="toddler-card" onclick="startToddler('countdown')"><span class="picture">🚀</span><strong>Rocket Countdown</strong><small>Count down to launch</small></button>
+  <button class="toddler-card" onclick="startToddler('spacefriends')"><span class="picture">👩‍🚀</span><strong>Space Friends</strong><small>Meet space objects</small></button>
   <button class="toddler-card shape-workshop-card" onclick="openShapeWorkshop()"><span class="picture">🏠</span><strong>Shape Builder</strong><small>Make pictures with shapes</small></button>
   <button class="toddler-card doodle-card" onclick="openDoodle()"><span class="picture">🖍️</span><strong>Doodle Garden</strong><small>Draw with your fingers</small></button>
  </div>
@@ -435,15 +438,36 @@ const toddlerSets = {
   {q:'Find the DOLPHIN',a:'dolphin',o:[['🐬 DOLPHIN','dolphin'],['🦀 CRAB','crab'],['🐟 FISH','fish'],['🦈 SHARK','shark']]},
   {q:'Find the OCTOPUS',a:'octopus',o:[['🐢 TURTLE','turtle'],['🐠 CLOWNFISH','clownfish'],['🐙 OCTOPUS','octopus'],['🦀 CRAB','crab']]}
  ],
+ planets: [
+  {q:'Which planet is our home?',a:'earth',o:[['🌍 EARTH','earth'],['🔴 MARS','mars'],['🪐 SATURN','saturn'],['🟠 JUPITER','jupiter']]},
+  {q:'Which planet is called the Red Planet?',a:'mars',o:[['🔵 NEPTUNE','neptune'],['🔴 MARS','mars'],['🟡 VENUS','venus'],['🟠 JUPITER','jupiter']]},
+  {q:'Which planet has beautiful rings?',a:'saturn',o:[['🌍 EARTH','earth'],['🔴 MARS','mars'],['🪐 SATURN','saturn'],['🟡 MERCURY','mercury']]},
+  {q:'Which is the biggest planet?',a:'jupiter',o:[['🟠 JUPITER','jupiter'],['🌍 EARTH','earth'],['🔴 MARS','mars'],['🟡 MERCURY','mercury']]},
+  {q:'Which planet is closest to the Sun?',a:'mercury',o:[['🪐 SATURN','saturn'],['🔵 NEPTUNE','neptune'],['🟡 MERCURY','mercury'],['🌍 EARTH','earth']]}
+ ],
+ countdown: [
+  {q:'Rocket countdown: 5, 4, 3... what comes next?',a:'2',o:[['🚀 2','2'],['🚀 5','5'],['🚀 1','1'],['🚀 4','4']]},
+  {q:'Rocket countdown: 4, 3, 2... what comes next?',a:'1',o:[['🚀 3','3'],['🚀 1','1'],['🚀 5','5'],['🚀 2','2']]},
+  {q:'What number comes before 5?',a:'4',o:[['4','4'],['2','2'],['6','6'],['3','3']]},
+  {q:'What number comes after 2?',a:'3',o:[['1','1'],['4','4'],['3','3'],['5','5']]},
+  {q:'Blast off! What number comes after 1?',a:'0',o:[['2','2'],['0','0'],['3','3'],['4','4']]}
+ ],
+ spacefriends: [
+  {q:'What shines brightly in the daytime sky?',a:'sun',o:[['☀️ SUN','sun'],['🌙 MOON','moon'],['⭐ STAR','star'],['🪐 PLANET','planet']]},
+  {q:'What can we see glowing in the night sky?',a:'moon',o:[['🚀 ROCKET','rocket'],['🌙 MOON','moon'],['☀️ SUN','sun'],['🌍 EARTH','earth']]},
+  {q:'What do astronauts ride to travel into space?',a:'rocket',o:[['🚗 CAR','car'],['🚲 BIKE','bike'],['🚀 ROCKET','rocket'],['⛵ BOAT','boat']]},
+  {q:'Who explores space?',a:'astronaut',o:[['👩‍🚀 ASTRONAUT','astronaut'],['🧑‍🍳 CHEF','chef'],['👩‍🏫 TEACHER','teacher'],['🧑‍🚒 FIREFIGHTER','firefighter']]},
+  {q:'What do we live on?',a:'earth',o:[['🌙 MOON','moon'],['🪐 SATURN','saturn'],['🌍 EARTH','earth'],['☀️ SUN','sun']]}
+ ],
 };
 let toddlerGame='',toddlerRound=0,toddlerScore=0,toddlerAnswered=false,toddlerOrder=[];
-const toddlerTitles={spelling:'Spelling Stars',birds:'Bird Buddies',fruits:'Fruit Basket',fish:'Underwater Friends',colors:'Color Pop',shapes:'Shape Safari',animals:'Animal Friends',count:'Count with Me',match:'Picture Pairs',bigsmall:'Big or Small?'};
+const toddlerTitles={spelling:'Spelling Stars',birds:'Bird Buddies',fruits:'Fruit Basket',fish:'Underwater Friends',planets:'Planet Explorer',countdown:'Rocket Countdown',spacefriends:'Space Friends',colors:'Color Pop',shapes:'Shape Safari',animals:'Animal Friends',count:'Count with Me',match:'Picture Pairs',bigsmall:'Big or Small?'};
 function shuffleToddler(list){return [...list].sort(()=>Math.random()-.5)}
 function startToddler(type){
  playGameSound('tap');toddlerGame=type;toddlerRound=0;toddlerScore=0;
  $('#toddlerModal').classList.add('show');
  $('#toddlerTitle').textContent=toddlerTitles[type];
- const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
+ const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',planets:'Explore the planets and learn a few fun space facts.',countdown:'Follow the numbers and help your rocket blast off!',spacefriends:'Discover the Sun, Moon, rockets and astronauts.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
  $('#toddlerDesc').textContent=descriptions[type];
  toddlerOrder=shuffleToddler(toddlerSets[type]);renderToddlerRound();
 }
