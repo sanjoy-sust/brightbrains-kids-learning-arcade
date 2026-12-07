@@ -65,6 +65,19 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 @media(max-width:700px){.toddler-games{grid-template-columns:repeat(2,1fr)}.toddler-section{padding:18px}.toddler-card{min-height:160px;padding:13px}.toddler-option{min-height:105px;font-size:3rem}}
 @media(max-width:420px){.toddler-games{grid-template-columns:1fr 1fr;gap:9px}.toddler-card .picture{font-size:2.8rem}.toddler-dialog{padding:19px}.toddler-options{gap:9px}.toddler-option{font-size:2.7rem}}
 
+
+/* Preschool doodle canvas */
+.doodle-card{background:linear-gradient(135deg,#fff4dc,#fff0f7)}
+.doodle-dialog{width:min(760px,100%);padding:20px}
+.doodle-toolbar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:12px 0}
+.doodle-color{width:42px;height:42px;border:4px solid white;border-radius:50%;box-shadow:0 0 0 2px #dedff0;cursor:pointer}
+.doodle-color.selected{box-shadow:0 0 0 4px #6c63ff}
+.doodle-action{border:0;border-radius:14px;background:#eeeaff;color:#5149c9;padding:11px 15px;font-weight:850;min-height:44px;cursor:pointer}
+#doodleCanvas{display:block;width:100%;height: min(48vh,360px);min-height:220px;background:#fff;border:3px dashed #d8d4ff;border-radius:18px;touch-action:none;cursor:crosshair}
+.doodle-prompts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.doodle-prompt{border:2px solid #eeeaff;background:#fff;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.doodle-dialog{padding:15px}#doodleCanvas{height:42vh;min-height:210px}.doodle-color{width:38px;height:38px}}
+
 </style>
 </head>
 <body>
@@ -90,6 +103,7 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
   <button class="toddler-card" onclick="startToddler('count')"><span class="picture">🍎</span><strong>Count with Me</strong><small>Count 1, 2, 3</small></button>
   <button class="toddler-card" onclick="startToddler('match')"><span class="picture">🧩</span><strong>Picture Pairs</strong><small>Find the same picture</small></button>
   <button class="toddler-card" onclick="startToddler('bigsmall')"><span class="picture">🐘</span><strong>Big or Small?</strong><small>Look and choose</small></button>
+  <button class="toddler-card doodle-card" onclick="openDoodle()"><span class="picture">🖍️</span><strong>Doodle Garden</strong><small>Draw with your fingers</small></button>
  </div>
  <p style="font-size:.86rem;margin:16px 0 0">🌼 No timers, no losing, and no reading required. Short play sessions with an adult are best.</p>
 </section>
@@ -109,6 +123,38 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 </main>
 <footer>Made for curious kids · BrightBrains Learning Arcade · A demo learning site</footer>
 
+
+<div class="modal" id="doodleModal" role="dialog" aria-modal="true" aria-labelledby="doodleTitle">
+ <div class="dialog doodle-dialog">
+  <button class="close" onclick="closeDoodle()" aria-label="Close drawing game">×</button>
+  <div class="eyebrow">LITTLE ARTIST</div>
+  <h2 id="doodleTitle">🖍️ Doodle Garden</h2>
+  <p class="muted">Make a happy picture! Draw with your finger or mouse.</p>
+  <div class="doodle-prompts">
+   <button class="doodle-prompt" onclick="setDoodlePrompt('Draw a sunny day ☀️')">☀️ Sun</button>
+   <button class="doodle-prompt" onclick="setDoodlePrompt('Draw a pretty flower 🌸')">🌸 Flower</button>
+   <button class="doodle-prompt" onclick="setDoodlePrompt('Draw a happy face 😊')">😊 Face</button>
+  </div>
+  <p id="doodlePrompt" style="text-align:center;font-weight:900;margin:12px 0">Draw anything you like! 🌈</p>
+  <canvas id="doodleCanvas" aria-label="Drawing area"></canvas>
+  <div class="doodle-toolbar" aria-label="Choose drawing color">
+   <button class="doodle-color selected" style="background:#ff5252" aria-label="Red" onclick="setDoodleColor('#ff5252',this)"></button>
+   <button class="doodle-color" style="background:#ffad33" aria-label="Orange" onclick="setDoodleColor('#ffad33',this)"></button>
+   <button class="doodle-color" style="background:#ffd83d" aria-label="Yellow" onclick="setDoodleColor('#ffd83d',this)"></button>
+   <button class="doodle-color" style="background:#42bd78" aria-label="Green" onclick="setDoodleColor('#42bd78',this)"></button>
+   <button class="doodle-color" style="background:#36a8ff" aria-label="Blue" onclick="setDoodleColor('#36a8ff',this)"></button>
+   <button class="doodle-color" style="background:#9865e8" aria-label="Purple" onclick="setDoodleColor('#9865e8',this)"></button>
+   <button class="doodle-color" style="background:#25284f" aria-label="Dark" onclick="setDoodleColor('#25284f',this)"></button>
+  </div>
+  <div class="doodle-toolbar">
+   <button class="doodle-action" onclick="setDoodleSize(7)">Thin</button>
+   <button class="doodle-action" onclick="setDoodleSize(15)">Thick</button>
+   <button class="doodle-action" onclick="clearDoodle()">🧽 Clear</button>
+   <button class="pill" onclick="celebrateDoodle()">I’m finished! ⭐</button>
+  </div>
+  <p id="doodleMessage" class="toddler-feedback" aria-live="polite" style="text-align:center">Have fun making art! 💛</p>
+ </div>
+</div>
 <div class="modal" id="toddlerModal" role="dialog" aria-modal="true" aria-labelledby="toddlerTitle">
  <div class="dialog toddler-dialog">
   <button class="close" onclick="closeToddler()" aria-label="Close game">×</button>
@@ -243,6 +289,49 @@ function nextToddler(){
 }
 function closeToddler(){$('#toddlerModal').classList.remove('show')}
 $('#toddlerModal').addEventListener('click',e=>{if(e.target.id==='toddlerModal')closeToddler()});
+
+/* Finger-friendly drawing activity */
+let doodleCanvas=null,doodleCtx=null,doodleDrawing=false,doodleColor='#ff5252',doodleSize=12,doodleLast=null;
+function openDoodle(){
+ $('#doodleModal').classList.add('show');
+ doodleCanvas=$('#doodleCanvas');doodleCtx=doodleCanvas.getContext('2d');
+ requestAnimationFrame(()=>{resizeDoodleCanvas();});
+ $('#doodleMessage').textContent='Have fun making art! 💛';
+}
+function resizeDoodleCanvas(){
+ if(!doodleCanvas||!doodleCtx)return;
+ const old=document.createElement('canvas');old.width=doodleCanvas.width;old.height=doodleCanvas.height;
+ if(old.width&&old.height)old.getContext('2d').drawImage(doodleCanvas,0,0);
+ const rect=doodleCanvas.getBoundingClientRect(),ratio=Math.max(1,window.devicePixelRatio||1);
+ doodleCanvas.width=Math.round(rect.width*ratio);doodleCanvas.height=Math.round(rect.height*ratio);
+ doodleCtx.setTransform(ratio,0,0,ratio,0,0);doodleCtx.lineCap='round';doodleCtx.lineJoin='round';
+ if(old.width&&old.height)doodleCtx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);
+}
+function doodlePoint(e){const r=doodleCanvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function doodleStart(e){
+ if(!doodleCtx)return;e.preventDefault();doodleCanvas.setPointerCapture(e.pointerId);
+ doodleDrawing=true;doodleLast=doodlePoint(e);
+ doodleCtx.beginPath();doodleCtx.fillStyle=doodleColor;doodleCtx.arc(doodleLast.x,doodleLast.y,doodleSize/2,0,Math.PI*2);doodleCtx.fill();
+}
+function doodleMove(e){
+ if(!doodleDrawing||!doodleCtx)return;e.preventDefault();const p=doodlePoint(e);
+ doodleCtx.beginPath();doodleCtx.strokeStyle=doodleColor;doodleCtx.lineWidth=doodleSize;
+ doodleCtx.moveTo(doodleLast.x,doodleLast.y);doodleCtx.lineTo(p.x,p.y);doodleCtx.stroke();doodleLast=p;
+}
+function doodleEnd(){doodleDrawing=false;doodleLast=null}
+function setDoodleColor(color,button){doodleColor=color;document.querySelectorAll('.doodle-color').forEach(b=>b.classList.remove('selected'));button.classList.add('selected')}
+function setDoodleSize(size){doodleSize=size;$('#doodleMessage').textContent=size>10?'Big brush selected! 🖌️':'Little brush selected! ✏️'}
+function clearDoodle(){if(!doodleCtx)return;const r=doodleCanvas.getBoundingClientRect();doodleCtx.clearRect(0,0,r.width,r.height);$('#doodleMessage').textContent='A fresh page! Draw something lovely 🌈'}
+function setDoodlePrompt(text){$('#doodlePrompt').textContent=text}
+function celebrateDoodle(){$('#doodleMessage').textContent='Beautiful artwork! You are a little artist! 🎉🌟'}
+function closeDoodle(){$('#doodleModal').classList.remove('show');doodleDrawing=false}
+$('#doodleCanvas').addEventListener('pointerdown',doodleStart);
+$('#doodleCanvas').addEventListener('pointermove',doodleMove);
+$('#doodleCanvas').addEventListener('pointerup',doodleEnd);
+$('#doodleCanvas').addEventListener('pointercancel',doodleEnd);
+$('#doodleModal').addEventListener('click',e=>{if(e.target.id==='doodleModal')closeDoodle()});
+window.addEventListener('resize',()=>{if($('#doodleModal').classList.contains('show'))resizeDoodleCanvas()});
+
 
 </script>
 </body></html>
