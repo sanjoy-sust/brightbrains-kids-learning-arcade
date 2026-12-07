@@ -443,21 +443,36 @@ const toddlerSets = {
   {q:'Which planet is called the Red Planet?',a:'mars',o:[['🔵 NEPTUNE','neptune'],['🔴 MARS','mars'],['🟡 VENUS','venus'],['🟠 JUPITER','jupiter']]},
   {q:'Which planet has beautiful rings?',a:'saturn',o:[['🌍 EARTH','earth'],['🔴 MARS','mars'],['🪐 SATURN','saturn'],['🟡 MERCURY','mercury']]},
   {q:'Which is the biggest planet?',a:'jupiter',o:[['🟠 JUPITER','jupiter'],['🌍 EARTH','earth'],['🔴 MARS','mars'],['🟡 MERCURY','mercury']]},
-  {q:'Which planet is closest to the Sun?',a:'mercury',o:[['🪐 SATURN','saturn'],['🔵 NEPTUNE','neptune'],['🟡 MERCURY','mercury'],['🌍 EARTH','earth']]}
+  {q:'Which planet is closest to the Sun?',a:'mercury',o:[['🪐 SATURN','saturn'],['🔵 NEPTUNE','neptune'],['🟡 MERCURY','mercury'],['🌍 EARTH','earth']]},
+  {q:'Which planet is famous for its giant red spot?',a:'jupiter',o:[['🟠 JUPITER','jupiter'],['🌍 EARTH','earth'],['🔴 MARS','mars'],['🪐 SATURN','saturn']]},
+  {q:'Which planet is very hot and covered with thick clouds?',a:'venus',o:[['🔵 NEPTUNE','neptune'],['🟡 VENUS','venus'],['🌍 EARTH','earth'],['🔴 MARS','mars']]},
+  {q:'Which planet is farthest from the Sun?',a:'neptune',o:[['🟡 MERCURY','mercury'],['🌍 EARTH','earth'],['🔵 NEPTUNE','neptune'],['🟠 JUPITER','jupiter']]},
+  {q:'How many planets go around our Sun?',a:'8',o:[['6','6'],['8','8'],['9','9'],['10','10']]},
+  {q:'What do planets travel around?',a:'sun',o:[['🌙 MOON','moon'],['☀️ SUN','sun'],['⭐ STARFISH','starfish'],['🚀 ROCKET','rocket']]}
  ],
  countdown: [
   {q:'Rocket countdown: 5, 4, 3... what comes next?',a:'2',o:[['🚀 2','2'],['🚀 5','5'],['🚀 1','1'],['🚀 4','4']]},
   {q:'Rocket countdown: 4, 3, 2... what comes next?',a:'1',o:[['🚀 3','3'],['🚀 1','1'],['🚀 5','5'],['🚀 2','2']]},
   {q:'What number comes before 5?',a:'4',o:[['4','4'],['2','2'],['6','6'],['3','3']]},
   {q:'What number comes after 2?',a:'3',o:[['1','1'],['4','4'],['3','3'],['5','5']]},
-  {q:'Blast off! What number comes after 1?',a:'0',o:[['2','2'],['0','0'],['3','3'],['4','4']]}
+  {q:'Blast off! What number comes after 1?',a:'0',o:[['2','2'],['0','0'],['3','3'],['4','4']]},
+  {q:'Count down: 3, 2, 1... what comes next?',a:'0',o:[['0','0'],['2','2'],['4','4'],['5','5']]},
+  {q:'What number comes before 3?',a:'2',o:[['4','4'],['1','1'],['2','2'],['5','5']]},
+  {q:'What number comes after 6?',a:'7',o:[['5','5'],['8','8'],['7','7'],['4','4']]},
+  {q:'Put these countdown numbers in your mind: 4, 3, __, 1. What is missing?',a:'2',o:[['1','1'],['2','2'],['3','3'],['5','5']]},
+  {q:'A rocket has 2 astronauts. 1 more joins. How many astronauts now?',a:'3',o:[['2','2'],['4','4'],['3','3'],['1','1']]}
  ],
  spacefriends: [
   {q:'What shines brightly in the daytime sky?',a:'sun',o:[['☀️ SUN','sun'],['🌙 MOON','moon'],['⭐ STAR','star'],['🪐 PLANET','planet']]},
   {q:'What can we see glowing in the night sky?',a:'moon',o:[['🚀 ROCKET','rocket'],['🌙 MOON','moon'],['☀️ SUN','sun'],['🌍 EARTH','earth']]},
   {q:'What do astronauts ride to travel into space?',a:'rocket',o:[['🚗 CAR','car'],['🚲 BIKE','bike'],['🚀 ROCKET','rocket'],['⛵ BOAT','boat']]},
   {q:'Who explores space?',a:'astronaut',o:[['👩‍🚀 ASTRONAUT','astronaut'],['🧑‍🍳 CHEF','chef'],['👩‍🏫 TEACHER','teacher'],['🧑‍🚒 FIREFIGHTER','firefighter']]},
-  {q:'What do we live on?',a:'earth',o:[['🌙 MOON','moon'],['🪐 SATURN','saturn'],['🌍 EARTH','earth'],['☀️ SUN','sun']]}
+  {q:'What do we live on?',a:'earth',o:[['🌙 MOON','moon'],['🪐 SATURN','saturn'],['🌍 EARTH','earth'],['☀️ SUN','sun']]},
+  {q:'What do astronauts wear to stay safe in space?',a:'spacesuit',o:[['👕 T-SHIRT','shirt'],['👩‍🚀 SPACESUIT','spacesuit'],['🧥 COAT','coat'],['👟 SHOES','shoes']]},
+  {q:'What twinkles in the night sky?',a:'stars',o:[['⭐ STARS','stars'],['🌳 TREES','trees'],['🐟 FISH','fish'],['🚗 CARS','cars']]},
+  {q:'What is the name of the star closest to Earth?',a:'sun',o:[['🌙 MOON','moon'],['☀️ SUN','sun'],['🪐 SATURN','saturn'],['🌍 EARTH','earth']]},
+  {q:'What can an astronaut use to look at faraway stars?',a:'telescope',o:[['🔭 TELESCOPE','telescope'],['🍴 FORK','fork'],['🧸 TOY','toy'],['🪁 KITE','kite']]},
+  {q:'What is the Moon?',a:'natural satellite',o:[['A PLANET','planet'],['A NATURAL SATELLITE','natural satellite'],['A ROCKET','rocket'],['A STAR','star']]}
  ],
 };
 let toddlerGame='',toddlerRound=0,toddlerScore=0,toddlerAnswered=false,toddlerOrder=[];
