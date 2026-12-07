@@ -100,7 +100,69 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 @media(max-width:750px){.growth-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.growth-section{padding:18px}.growth-grid{grid-template-columns:1fr 1fr;gap:9px}.growth-card{padding:13px;min-height:170px}.growth-choice{padding:12px 7px;font-size:.94rem}}
 
-.sound-toggle{background:#f1efff;color:#554bd0;border:2px solid #dedaff;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.shape-workshop-card{background:linear-gradient(135deg,#effaff,#f7efff)}.shape-dialog{width:min(760px,100%)}.shape-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.shape-tool{border:2px solid #e4e1ff;background:#fff;border-radius:14px;padding:10px 13px;font-weight:850;cursor:pointer;min-height:44px}.shape-tool.selected{border-color:#6c63ff;background:#f0eeff}#shapeCanvas{display:block;width:100%;height:300px;min-height:210px;background:white;border:3px dashed #d8d4ff;border-radius:18px;touch-action:manipulation}</style>
+.sound-toggle{background:#f1efff;color:#554bd0;border:2px solid #dedaff;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.shape-workshop-card{background:linear-gradient(135deg,#effaff,#f7efff)}.shape-dialog{width:min(760px,100%)}.shape-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.shape-tool{border:2px solid #e4e1ff;background:#fff;border-radius:14px;padding:10px 13px;font-weight:850;cursor:pointer;min-height:44px}.shape-tool.selected{border-color:#6c63ff;background:#f0eeff}#shapeCanvas{display:block;width:100%;height:300px;min-height:210px;background:white;border:3px dashed #d8d4ff;border-radius:18px;touch-action:manipulation}
+/* Mobile-first refinements: comfortable controls, safe areas and small-screen navigation */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+button,a,input{ -webkit-tap-highlight-color:transparent }
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #5148d8;outline-offset:3px}
+.modal{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+.dialog{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+@media(max-width:800px){
+ .nav{flex-wrap:wrap;padding:10px 14px;gap:9px}
+ .nav nav{display:flex;order:3;width:100%;gap:18px;overflow-x:auto;white-space:nowrap;padding:5px 2px 7px;scrollbar-width:none}
+ .nav nav::-webkit-scrollbar{display:none}
+ .brand{font-size:1.25rem;margin-right:auto}
+ .nav>.pill,.nav>.sound-toggle{min-height:44px;padding:10px 13px}
+ main{padding-left:clamp(12px,3vw,22px);padding-right:clamp(12px,3vw,22px)}
+ .hero{min-height:0;gap:8px}
+ .game,.toddler-card,.growth-card{min-width:0}
+ .answer,.filter,.age-tab,.shape-tool,.doodle-action,.doodle-prompt{min-height:44px}
+}
+@media(max-width:540px){
+ header{position:sticky}
+ .nav{padding:9px 12px}
+ .nav nav{font-size:.9rem}
+ .nav nav a{padding:7px 2px}
+ .nav>.pill{font-size:.84rem}
+ .nav>.sound-toggle{font-size:.82rem}
+ .hero{grid-template-columns:1fr; padding:20px}
+ .hero-art{grid-row:auto;font-size:3.5rem}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{min-width:0;flex-direction:column;align-items:flex-start;padding:10px}
+ .stat b{font-size:.92rem;overflow-wrap:anywhere}
+ .stat small{font-size:.68rem;line-height:1.25}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .game{padding:13px;min-height:0}
+ .game .emoji{width:52px;height:52px;font-size:1.8rem}
+ .game h3{font-size:1rem}
+ .game p{font-size:.82rem}
+ .game-foot{font-size:.72rem;gap:6px;flex-wrap:wrap}
+ .toddler-section,.growth-section{padding:15px;border-radius:20px}
+ .toddler-games,.growth-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .toddler-card,.growth-card{padding:11px;min-height:150px}
+ .toddler-card .picture{font-size:2.5rem}
+ .toddler-card strong,.growth-card h3{font-size:.95rem}
+ .toddler-card small,.growth-card p{font-size:.78rem}
+ .dialog,.toddler-dialog,.doodle-dialog{width:100%;padding:15px;border-radius:19px}
+ .question{font-size:1.55rem}
+ .answer{padding:11px 13px;min-width:64px}
+ .memory-grid{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+ #shapeCanvas{height: min(38dvh,280px)}
+ #doodleCanvas{height: min(40dvh,300px)}
+}
+@media(max-width:360px){
+ .games{grid-template-columns:1fr}
+ .nav>.pill{display:none}
+ .stats{gap:5px}
+ .stat{padding:8px}
+ .toddler-card,.growth-card{min-height:138px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">🌈 Bright<span>Brains</span></div><nav><a href="#games">Games</a><a href="#progress">My progress</a><a href="#about">For families</a></nav><button class="pill" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Play now ✨</button><button class="sound-toggle" id="soundToggle" onclick="toggleGameSound()">🔊 Sound on</button></div></header>
