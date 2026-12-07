@@ -100,10 +100,10 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 @media(max-width:750px){.growth-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:500px){.growth-section{padding:18px}.growth-grid{grid-template-columns:1fr 1fr;gap:9px}.growth-card{padding:13px;min-height:170px}.growth-choice{padding:12px 7px;font-size:.94rem}}
 
-</style>
+.sound-toggle{background:#f1efff;color:#554bd0;border:2px solid #dedaff;border-radius:999px;padding:9px 13px;font-weight:900;cursor:pointer}.shape-workshop-card{background:linear-gradient(135deg,#effaff,#f7efff)}.shape-dialog{width:min(760px,100%)}.shape-tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}.shape-tool{border:2px solid #e4e1ff;background:#fff;border-radius:14px;padding:10px 13px;font-weight:850;cursor:pointer;min-height:44px}.shape-tool.selected{border-color:#6c63ff;background:#f0eeff}#shapeCanvas{display:block;width:100%;height:300px;min-height:210px;background:white;border:3px dashed #d8d4ff;border-radius:18px;touch-action:manipulation}</style>
 </head>
 <body>
-<header><div class="nav"><div class="brand">🌈 Bright<span>Brains</span></div><nav><a href="#games">Games</a><a href="#progress">My progress</a><a href="#about">For families</a></nav><button class="pill" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Play now ✨</button></div></header>
+<header><div class="nav"><div class="brand">🌈 Bright<span>Brains</span></div><nav><a href="#games">Games</a><a href="#progress">My progress</a><a href="#about">For families</a></nav><button class="pill" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Play now ✨</button><button class="sound-toggle" id="soundToggle" onclick="toggleGameSound()">🔊 Sound on</button></div></header>
 <main>
 <section class="hero">
  <div><div class="eyebrow">Learn • Play • Grow</div><h1>Big learning.<br>Little adventures.</h1><p>Build your brain power with fun games in maths, words, memory and puzzles. Every level is a new little victory!</p><div class="actions"><button class="pill" onclick="startGame('math')">Start playing 🚀</button><button class="pill secondary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Explore games</button></div></div>
@@ -125,6 +125,7 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
   <button class="toddler-card" onclick="startToddler('count')"><span class="picture">🍎</span><strong>Count with Me</strong><small>Count 1, 2, 3</small></button>
   <button class="toddler-card" onclick="startToddler('match')"><span class="picture">🧩</span><strong>Picture Pairs</strong><small>Find the same picture</small></button>
   <button class="toddler-card" onclick="startToddler('bigsmall')"><span class="picture">🐘</span><strong>Big or Small?</strong><small>Look and choose</small></button>
+  <button class="toddler-card shape-workshop-card" onclick="openShapeWorkshop()"><span class="picture">🏠</span><strong>Shape Builder</strong><small>Make pictures with shapes</small></button>
   <button class="toddler-card doodle-card" onclick="openDoodle()"><span class="picture">🖍️</span><strong>Doodle Garden</strong><small>Draw with your fingers</small></button>
  </div>
  <p style="font-size:.86rem;margin:16px 0 0">🌼 No timers, no losing, and no reading required. Short play sessions with an adult are best.</p>
@@ -147,7 +148,7 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 
 
 
-<div class="modal" id="growthModal" role="dialog" aria-modal="true" aria-labelledby="growthTitle">
+<div class="modal" id="shapeModal" role="dialog" aria-modal="true"><div class="dialog shape-dialog"><button class="close" onclick="closeShapeWorkshop()">×</button><h2>🏠 Shape Builder</h2><p class="muted">Choose a shape, then tap the page to make a picture!</p><div class="shape-tools"><button class="shape-tool selected" data-shape="circle" onclick="chooseBuildShape('circle',this)">⚪ Circle</button><button class="shape-tool" data-shape="square" onclick="chooseBuildShape('square',this)">🟦 Square</button><button class="shape-tool" data-shape="triangle" onclick="chooseBuildShape('triangle',this)">🔺 Triangle</button><button class="shape-tool" data-shape="star" onclick="chooseBuildShape('star',this)">⭐ Star</button><button class="shape-tool" data-shape="heart" onclick="chooseBuildShape('heart',this)">💗 Heart</button></div><canvas id="shapeCanvas" aria-label="Shape drawing page"></canvas><div class="shape-tools"><button class="shape-tool" onclick="undoBuildShape()">↶ Undo</button><button class="shape-tool" onclick="clearBuildShapes()">🧽 Clear</button><button class="pill" onclick="celebrateShape()">I made it! 🎉</button></div><p id="shapeMessage" class="growth-feedback">Tap the page to add a shape.</p></div></div><div class="modal" id="growthModal" role="dialog" aria-modal="true" aria-labelledby="growthTitle">
  <div class="dialog growth-dialog">
   <button class="close" onclick="closeGrowth()" aria-label="Close activity">×</button>
   <div class="eyebrow">YOUR GROWING BRAIN</div>
@@ -207,9 +208,12 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 <script>
 let stars=0, completed=0, current='math', answer=null, localScore=0, memoryFirst=null, memoryLock=false, matches=0;
 const $=s=>document.querySelector(s);
+let gameSoundEnabled=true,gameAudioContext=null;
+function toggleGameSound(){gameSoundEnabled=!gameSoundEnabled;const b=document.querySelector('#soundToggle');if(b)b.textContent=gameSoundEnabled?'🔊 Sound on':'🔇 Sound off';if(gameSoundEnabled)playGameSound('success')}
+function playGameSound(kind){if(!gameSoundEnabled)return;try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;gameAudioContext=gameAudioContext||new AC();if(gameAudioContext.state==='suspended')gameAudioContext.resume();const notes=kind==='success'?[660,880,1046]:kind==='try'?[330,392]:kind==='finish'?[523,659,784,1046]:[520];const now=gameAudioContext.currentTime;notes.forEach((hz,i)=>{const o=gameAudioContext.createOscillator(),g=gameAudioContext.createGain(),t=now+i*.1;o.type='sine';o.frequency.value=hz;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.17);o.connect(g);g.connect(gameAudioContext.destination);o.start(t);o.stop(t+.19)})}catch(e){}}
 function updateStats(){ $('#points').textContent=stars+' stars';$('#played').textContent=completed+' games'; }
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.game').forEach(c=>c.style.display=btn.dataset.filter==='all'||c.dataset.category===btn.dataset.filter?'block':'none')}));
-function startGame(type){current=type;localScore=0;matches=0;$('#scoreText').textContent='Stars: 0';$('#nextBtn').style.display='inline-block';$('#modal').classList.add('show');renderGame()}
+function startGame(type){playGameSound('tap');current=type;localScore=0;matches=0;$('#scoreText').textContent='Stars: 0';$('#nextBtn').style.display='inline-block';$('#modal').classList.add('show');renderGame()}
 function closeGame(){if(localScore>0)completed++;updateStats();$('#modal').classList.remove('show')}
 function renderGame(){
  const area=$('#playArea');$('#nextBtn').textContent='Next question →';$('#nextBtn').style.display='inline-block';
@@ -224,7 +228,7 @@ function renderGame(){
  if(current==='pattern'){let n=Math.floor(Math.random()*5)+2;correct=n+2;q=`🔴 🔵 🔴 🔵 🔴 ?`;opts=['🔴','🔵','🟢','🟡'];correct='🔵'}
  answer=correct;area.innerHTML=`<div class="question">${q}</div><div class="answer-row">${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,${JSON.stringify(o)})">${o}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`;
 }
-function checkAnswer(btn,val){if($('#feedback').textContent)return;let ok=String(val)===String(answer);$('#feedback').textContent=ok?'🌟 Brilliant! That is correct!':'💛 Nice try! The answer is '+answer+'.';$('#feedback').style.color=ok?'#15966f':'#b36b20';if(ok){localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats()}document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function checkAnswer(btn,val){if($('#feedback').textContent)return;let ok=String(val)===String(answer);playGameSound(ok?'success':'try');$('#feedback').textContent=ok?'🌟 Brilliant! That is correct!':'💛 Nice try! The answer is '+answer+'.';$('#feedback').style.color=ok?'#15966f':'#b36b20';if(ok){localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats()}document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
 function checkTyped(word){if($('#feedback').textContent)return;let val=$('#typed').value.trim().toLowerCase();let ok=val===word;$('#feedback').textContent=ok?'🌟 Excellent spelling!':'💛 Good try! The correct spelling is '+word+'.';$('#feedback').style.color=ok?'#15966f':'#b36b20';if(ok){localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats()}}
 function nextQuestion(){renderGame()}
 function renderMemory(){let icons=['🐸','🚀','🍎','🐼','🌈','⚽'];let cards=[...icons,...icons].sort(()=>Math.random()-.5);$('#playArea').innerHTML='<p>Tap two cards to find a matching pair.</p><div class="memory-grid">'+cards.map((v,i)=>`<button class="memory-card" data-v="${v}" onclick="flipCard(this)">${'❔'}</button>`).join('')+'</div><div class="feedback" id="feedback"></div>';memoryFirst=null;memoryLock=false;matches=0;$('#nextBtn').style.display='none'}
@@ -282,7 +286,7 @@ let toddlerGame='',toddlerRound=0,toddlerScore=0,toddlerAnswered=false,toddlerOr
 const toddlerTitles={colors:'Color Pop',shapes:'Shape Safari',animals:'Animal Friends',count:'Count with Me',match:'Picture Pairs',bigsmall:'Big or Small?'};
 function shuffleToddler(list){return [...list].sort(()=>Math.random()-.5)}
 function startToddler(type){
- toddlerGame=type;toddlerRound=0;toddlerScore=0;
+ playGameSound('tap');toddlerGame=type;toddlerRound=0;toddlerScore=0;
  $('#toddlerModal').classList.add('show');
  $('#toddlerTitle').textContent=toddlerTitles[type];
  const descriptions={colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
@@ -301,14 +305,14 @@ function chooseToddler(button,value){
  if(toddlerAnswered)return;
  const item=toddlerOrder[toddlerRound];
  if(value===item.a){
-  toddlerAnswered=true;toddlerScore++;
+  playGameSound('success');toddlerAnswered=true;toddlerScore++;
   button.classList.add('correct');
   $('#toddlerFeedback').textContent=['Wonderful! 🌟','You did it! 🎉','Great looking! 💛','Hooray! 🥳'][Math.floor(Math.random()*4)];
   $('#toddlerNext').disabled=false;
   document.querySelectorAll('.toddler-option').forEach(b=>b.disabled=true);
   $('#toddlerProgress').textContent=(toddlerRound+1)+' of '+toddlerOrder.length+' ⭐ '+toddlerScore+' stars';
  }else{
-  button.classList.add('try');
+  playGameSound('try');button.classList.add('try');
   $('#toddlerFeedback').textContent='Good try! Let’s look again 💛';
   setTimeout(()=>button.classList.remove('try'),500);
  }
@@ -327,7 +331,7 @@ $('#toddlerModal').addEventListener('click',e=>{if(e.target.id==='toddlerModal')
 /* Finger-friendly drawing activity */
 let doodleCanvas=null,doodleCtx=null,doodleDrawing=false,doodleColor='#ff5252',doodleSize=12,doodleLast=null;
 function openDoodle(){
- $('#doodleModal').classList.add('show');
+ playGameSound('tap');$('#doodleModal').classList.add('show');
  doodleCanvas=$('#doodleCanvas');doodleCtx=doodleCanvas.getContext('2d');
  requestAnimationFrame(()=>{resizeDoodleCanvas();});
  $('#doodleMessage').textContent='Have fun making art! 💛';
@@ -357,7 +361,7 @@ function setDoodleColor(color,button){doodleColor=color;document.querySelectorAl
 function setDoodleSize(size){doodleSize=size;$('#doodleMessage').textContent=size>10?'Big brush selected! 🖌️':'Little brush selected! ✏️'}
 function clearDoodle(){if(!doodleCtx)return;const r=doodleCanvas.getBoundingClientRect();doodleCtx.clearRect(0,0,r.width,r.height);$('#doodleMessage').textContent='A fresh page! Draw something lovely 🌈'}
 function setDoodlePrompt(text){$('#doodlePrompt').textContent=text}
-function celebrateDoodle(){$('#doodleMessage').textContent='Beautiful artwork! You are a little artist! 🎉🌟'}
+function celebrateDoodle(){playGameSound('finish');$('#doodleMessage').textContent='Beautiful artwork! You are a little artist! 🎉🌟'}
 function closeDoodle(){$('#doodleModal').classList.remove('show');doodleDrawing=false}
 $('#doodleCanvas').addEventListener('pointerdown',doodleStart);
 $('#doodleCanvas').addEventListener('pointermove',doodleMove);
@@ -433,7 +437,7 @@ function renderGrowthCards(){
  });
 }
 function startGrowth(id){
- growthActivity=growthContent[growthAge].find(a=>a.id===id);growthIndex=0;growthDone=false;
+ playGameSound('tap');growthActivity=growthContent[growthAge].find(a=>a.id===id);growthIndex=0;growthDone=false;
  $('#growthTitle').textContent=growthActivity.icon+' '+growthActivity.title;
  $('#growthDesc').textContent=growthActivity.desc||'Think about the situation. There can be many ways to learn and help.';
  $('#growthModal').classList.add('show');renderGrowthQuestion();
@@ -446,7 +450,7 @@ function renderGrowthQuestion(){
  $('#growthNext').disabled=true;$('#growthNext').textContent=growthIndex===growthActivity.items.length-1?'Finish 🌟':'Next →';
 }
 function answerGrowth(index){
- if(growthDone)return;growthDone=true;
+ if(growthDone)return;playGameSound('success');growthDone=true;
  const item=growthActivity.items[growthIndex];
  document.querySelectorAll('.growth-choice').forEach(b=>b.disabled=true);
  $('#growthFeedback').textContent=item[2];
@@ -462,8 +466,16 @@ function nextGrowth(){
 function closeGrowth(){$('#growthModal').classList.remove('show')}
 $('#growthModal').addEventListener('click',e=>{if(e.target.id==='growthModal')closeGrowth()});
 renderGrowthCards();
-
-
-
+let buildCanvas,buildContext,buildShape='circle',buildItems=[];
+function openShapeWorkshop(){playGameSound('tap');document.querySelector('#shapeModal').classList.add('show');buildCanvas=document.querySelector('#shapeCanvas');buildContext=buildCanvas.getContext('2d');const r=buildCanvas.getBoundingClientRect(),d=window.devicePixelRatio||1;buildCanvas.width=r.width*d;buildCanvas.height=r.height*d;buildContext.setTransform(d,0,0,d,0,0);drawAllShapes()}
+function chooseBuildShape(s,b){buildShape=s;document.querySelectorAll('.shape-tool[data-shape]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');playGameSound('tap')}
+function drawOneShape(it){const c=buildContext;c.save();c.translate(it.x,it.y);c.fillStyle=it.color;c.strokeStyle='#4b4770';c.lineWidth=2;c.beginPath();if(it.shape==='circle')c.arc(0,0,30,0,Math.PI*2);if(it.shape==='square')c.rect(-28,-28,56,56);if(it.shape==='triangle'){c.moveTo(0,-35);c.lineTo(35,28);c.lineTo(-35,28);c.closePath()}if(it.shape==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?15:34;if(i===0)c.moveTo(Math.cos(a)*r,Math.sin(a)*r);else c.lineTo(Math.cos(a)*r,Math.sin(a)*r)}c.closePath()}if(it.shape==='heart'){c.moveTo(0,28);c.bezierCurveTo(-42,0,-28,-32,0,-10);c.bezierCurveTo(28,-32,42,0,0,28)}c.fill();c.stroke();c.restore()}
+function drawAllShapes(){const r=buildCanvas.getBoundingClientRect();buildContext.clearRect(0,0,r.width,r.height);buildItems.forEach(drawOneShape)}
+document.querySelector('#shapeCanvas').addEventListener('pointerdown',e=>{const r=buildCanvas.getBoundingClientRect();const colors=['#ff6262','#ffbd45','#55c987','#53b9f5','#a77aef'];buildItems.push({x:e.clientX-r.left,y:e.clientY-r.top,shape:buildShape,color:colors[buildItems.length%colors.length]});drawAllShapes();playGameSound('tap')});
+function undoBuildShape(){buildItems.pop();drawAllShapes();playGameSound('tap')}
+function clearBuildShapes(){buildItems=[];drawAllShapes();document.querySelector('#shapeMessage').textContent='Fresh page! Let’s create.'}
+function celebrateShape(){playGameSound('finish');document.querySelector('#shapeMessage').textContent='Amazing design! You are a shape artist! 🎉'}
+function closeShapeWorkshop(){document.querySelector('#shapeModal').classList.remove('show')}
+document.querySelector('#shapeModal').addEventListener('click',e=>{if(e.target.id==='shapeModal')closeShapeWorkshop()});
 </script>
 </body></html>
