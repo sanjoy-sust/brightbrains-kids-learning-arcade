@@ -364,76 +364,76 @@ updateStats();
 /* Little Learners games: short, untimed, picture-based play */
 const toddlerSets = {
  colors: [
-  {q:'Tap the RED color ❤️',a:'red',o:[['🔴','red'],['🔵','blue'],['🟡','yellow'],['🟢','green']]},
-  {q:'Tap the BLUE color 💙',a:'blue',o:[['🟢','green'],['🔵','blue'],['🔴','red'],['🟡','yellow']]},
-  {q:'Tap the YELLOW color ⭐',a:'yellow',o:[['🟣','purple'],['🟡','yellow'],['🔵','blue'],['🔴','red']]},
-  {q:'Tap the GREEN color 🍀',a:'green',o:[['🟢','green'],['🔴','red'],['🟡','yellow'],['🔵','blue']]},
-  {q:'Tap the PURPLE color 🍇',a:'purple',o:[['🟠','orange'],['🟢','green'],['🟣','purple'],['🔵','blue']]}
+  {q:'Tap the RED color',a:'red',o:[['🔴','red'],['🔵','blue'],['🟡','yellow'],['🟢','green']]},
+  {q:'Tap the BLUE color',a:'blue',o:[['🟢','green'],['🔵','blue'],['🔴','red'],['🟡','yellow']]},
+  {q:'Tap the YELLOW color',a:'yellow',o:[['🟣','purple'],['🟡','yellow'],['🔵','blue'],['🔴','red']]},
+  {q:'Tap the GREEN color',a:'green',o:[['🟢','green'],['🔴','red'],['🟡','yellow'],['🔵','blue']]},
+  {q:'Tap the PURPLE color',a:'purple',o:[['🟠','orange'],['🟢','green'],['🟣','purple'],['🔵','blue']]}
  ],
  shapes: [
-  {q:'Find the CIRCLE ⚽',a:'circle',o:[['🔴','circle'],['🟥','square'],['🔺','triangle'],['⭐','star']]},
-  {q:'Find the SQUARE 🟦',a:'square',o:[['⚪','circle'],['🟦','square'],['🔺','triangle'],['⭐','star']]},
-  {q:'Find the TRIANGLE ⛺',a:'triangle',o:[['🟦','square'],['⭐','star'],['🔺','triangle'],['⚪','circle']]},
-  {q:'Find the STAR ⭐',a:'star',o:[['🔴','circle'],['⭐','star'],['🟦','square'],['🔺','triangle']]},
-  {q:'Find the HEART 💗',a:'heart',o:[['💗','heart'],['⭐','star'],['⚪','circle'],['🟦','square']]}
+  {q:'Find the CIRCLE',a:'circle',o:[['🔴','circle'],['🟥','square'],['🔺','triangle'],['⭐','star']]},
+  {q:'Find the SQUARE',a:'square',o:[['⚪','circle'],['🟦','square'],['🔺','triangle'],['⭐','star']]},
+  {q:'Find the TRIANGLE',a:'triangle',o:[['🟦','square'],['⭐','star'],['🔺','triangle'],['⚪','circle']]},
+  {q:'Find the STAR',a:'star',o:[['🔴','circle'],['⭐','star'],['🟦','square'],['🔺','triangle']]},
+  {q:'Find the HEART',a:'heart',o:[['💗','heart'],['⭐','star'],['⚪','circle'],['🟦','square']]}
  ],
  animals: [
-  {q:'Where is the DOG? 🐶',a:'dog',o:[['🐱','cat'],['🐶','dog'],['🐮','cow'],['🦆','duck']]},
-  {q:'Where is the CAT? 🐱',a:'cat',o:[['🐷','pig'],['🐶','dog'],['🐱','cat'],['🐸','frog']]},
-  {q:'Where is the COW? 🐮',a:'cow',o:[['🐮','cow'],['🦁','lion'],['🐰','rabbit'],['🐟','fish']]},
-  {q:'Where is the DUCK? 🦆',a:'duck',o:[['🐘','elephant'],['🐼','panda'],['🦆','duck'],['🐢','turtle']]},
-  {q:'Where is the LION? 🦁',a:'lion',o:[['🐻','bear'],['🦁','lion'],['🐵','monkey'],['🐸','frog']]}
+  {q:'Where is the DOG?',a:'dog',o:[['🐱','cat'],['🐶','dog'],['🐮','cow'],['🦆','duck']]},
+  {q:'Where is the CAT?',a:'cat',o:[['🐷','pig'],['🐶','dog'],['🐱','cat'],['🐸','frog']]},
+  {q:'Where is the COW?',a:'cow',o:[['🐮','cow'],['🦁','lion'],['🐰','rabbit'],['🐟','fish']]},
+  {q:'Where is the DUCK?',a:'duck',o:[['🐘','elephant'],['🐼','panda'],['🦆','duck'],['🐢','turtle']]},
+  {q:'Where is the LION?',a:'lion',o:[['🐻','bear'],['🦁','lion'],['🐵','monkey'],['🐸','frog']]}
  ],
  count: [
-  {q:'How many apples? 🍎',a:'1',o:[['🍎','1'],['🍎🍎','2'],['🍎🍎🍎','3'],['🍎🍎🍎🍎','4']]},
-  {q:'How many stars? ⭐',a:'2',o:[['⭐','1'],['⭐⭐','2'],['⭐⭐⭐','3'],['⭐⭐⭐⭐','4']]},
-  {q:'How many balls? ⚽',a:'3',o:[['⚽⚽','2'],['⚽⚽⚽','3'],['⚽','1'],['⚽⚽⚽⚽','4']]},
-  {q:'How many flowers? 🌸',a:'4',o:[['🌸🌸🌸','3'],['🌸','1'],['🌸🌸🌸🌸','4'],['🌸🌸','2']]},
-  {q:'How many bananas? 🍌',a:'2',o:[['🍌🍌','2'],['🍌🍌🍌','3'],['🍌','1'],['🍌🍌🍌🍌','4']]}
+  {q:'How many apples?',a:'1',o:[['🍎','1'],['🍎🍎','2'],['🍎🍎🍎','3'],['🍎🍎🍎🍎','4']]},
+  {q:'How many stars?',a:'2',o:[['⭐','1'],['⭐⭐','2'],['⭐⭐⭐','3'],['⭐⭐⭐⭐','4']]},
+  {q:'How many balls?',a:'3',o:[['⚽⚽','2'],['⚽⚽⚽','3'],['⚽','1'],['⚽⚽⚽⚽','4']]},
+  {q:'How many flowers?',a:'4',o:[['🌸🌸🌸','3'],['🌸','1'],['🌸🌸🌸🌸','4'],['🌸🌸','2']]},
+  {q:'How many bananas?',a:'2',o:[['🍌🍌','2'],['🍌🍌🍌','3'],['🍌','1'],['🍌🍌🍌🍌','4']]}
  ],
  match: [
-  {q:'Find the picture that is the SAME as 🐻',a:'bear',o:[['🐻','bear'],['🐸','frog'],['🐱','cat'],['🐶','dog']]},
-  {q:'Find the picture that is the SAME as 🍓',a:'berry',o:[['🍎','apple'],['🍓','berry'],['🍌','banana'],['🍇','grapes']]},
-  {q:'Find the picture that is the SAME as 🚗',a:'car',o:[['🚌','bus'],['🚲','bike'],['🚗','car'],['🚂','train']]},
-  {q:'Find the picture that is the SAME as 🌞',a:'sun',o:[['🌙','moon'],['⭐','star'],['🌈','rainbow'],['🌞','sun']]},
-  {q:'Find the picture that is the SAME as 🐟',a:'fish',o:[['🐢','turtle'],['🐟','fish'],['🐙','octopus'],['🦀','crab']]}
+  {q:'Find the picture that matches the word',a:'bear',o:[['🐻','bear'],['🐸','frog'],['🐱','cat'],['🐶','dog']]},
+  {q:'Find the picture that matches the word',a:'berry',o:[['🍎','apple'],['🍓','berry'],['🍌','banana'],['🍇','grapes']]},
+  {q:'Find the picture that matches the word',a:'car',o:[['🚌','bus'],['🚲','bike'],['🚗','car'],['🚂','train']]},
+  {q:'Find the picture that matches the word',a:'sun',o:[['🌙','moon'],['⭐','star'],['🌈','rainbow'],['🌞','sun']]},
+  {q:'Find the picture that matches the word',a:'fish',o:[['🐢','turtle'],['🐟','fish'],['🐙','octopus'],['🦀','crab']]}
  ],
  bigsmall: [
-  {q:'Tap the BIG elephant 🐘',a:'big',o:[['🐘','big'],['🐜','small']]},
-  {q:'Tap the SMALL mouse 🐭',a:'small',o:[['🐄','big'],['🐭','small']]},
-  {q:'Which is BIG? 🦒',a:'big',o:[['🐞','small'],['🦒','big']]},
-  {q:'Which is SMALL? 🐣',a:'small',o:[['🐣','small'],['🐊','big']]},
-  {q:'Tap the BIG ball ⚽',a:'big',o:[['⚽','big'],['🔵','small']]}
+  {q:'Tap the BIG elephant',a:'big',o:[['🐘','big'],['🐜','small']]},
+  {q:'Tap the SMALL mouse',a:'small',o:[['🐄','big'],['🐭','small']]},
+  {q:'Which is BIG?',a:'big',o:[['🐞','small'],['🦒','big']]},
+  {q:'Which is SMALL?',a:'small',o:[['🐣','small'],['🐊','big']]},
+  {q:'Tap the BIG ball',a:'big',o:[['⚽','big'],['🔵','small']]}
  ],
 
  spelling: [
-  {q:'Which word spells CAT? 🐱',a:'CAT',o:[['🐱 CAT','CAT'],['🐶 DOG','DOG'],['🐟 FISH','FISH'],['🍎 APPLE','APPLE']]},
-  {q:'Which word spells SUN? ☀️',a:'SUN',o:[['🌙 MOON','MOON'],['☀️ SUN','SUN'],['⭐ STAR','STAR'],['🌧️ RAIN','RAIN']]},
-  {q:'Which word spells BAT? 🦇',a:'BAT',o:[['🐭 RAT','RAT'],['🐱 CAT','CAT'],['🦇 BAT','BAT'],['🧢 CAP','CAP']]},
-  {q:'Which word spells PEN? ✏️',a:'PEN',o:[['📕 BOOK','BOOK'],['✏️ PEN','PEN'],['🛏️ BED','BED'],['🎒 BAG','BAG']]},
-  {q:'Which word spells HEN? 🐔',a:'HEN',o:[['🐔 HEN','HEN'],['🐄 COW','COW'],['🐶 DOG','DOG'],['🐟 FISH','FISH']]},
-  {q:'Which word spells BUS? 🚌',a:'BUS',o:[['🚗 CAR','CAR'],['🚂 TRAIN','TRAIN'],['🚌 BUS','BUS'],['🚲 BIKE','BIKE']]}
+  {q:'Which word spells CAT?',a:'CAT',o:[['🐱 CAT','CAT'],['🐶 DOG','DOG'],['🐟 FISH','FISH'],['🍎 APPLE','APPLE']]},
+  {q:'Which word spells SUN?',a:'SUN',o:[['🌙 MOON','MOON'],['☀️ SUN','SUN'],['⭐ STAR','STAR'],['🌧️ RAIN','RAIN']]},
+  {q:'Which word spells BAT?',a:'BAT',o:[['🐭 RAT','RAT'],['🐱 CAT','CAT'],['🦇 BAT','BAT'],['🧢 CAP','CAP']]},
+  {q:'Which word spells PEN?',a:'PEN',o:[['📕 BOOK','BOOK'],['✏️ PEN','PEN'],['🛏️ BED','BED'],['🎒 BAG','BAG']]},
+  {q:'Which word spells HEN?',a:'HEN',o:[['🐔 HEN','HEN'],['🐄 COW','COW'],['🐶 DOG','DOG'],['🐟 FISH','FISH']]},
+  {q:'Which word spells BUS?',a:'BUS',o:[['🚗 CAR','CAR'],['🚂 TRAIN','TRAIN'],['🚌 BUS','BUS'],['🚲 BIKE','BIKE']]}
  ],
  birds: [
-  {q:'Find the PARROT 🦜',a:'parrot',o:[['🦜 PARROT','parrot'],['🦆 DUCK','duck'],['🐦 SPARROW','sparrow'],['🦉 OWL','owl']]},
-  {q:'Find the DUCK 🦆',a:'duck',o:[['🦅 EAGLE','eagle'],['🦆 DUCK','duck'],['🐓 ROOSTER','rooster'],['🦜 PARROT','parrot']]},
-  {q:'Find the OWL 🦉',a:'owl',o:[['🦢 SWAN','swan'],['🦉 OWL','owl'],['🐧 PENGUIN','penguin'],['🦚 PEACOCK','peacock']]},
-  {q:'Find the PEACOCK 🦚',a:'peacock',o:[['🦜 PARROT','parrot'],['🦚 PEACOCK','peacock'],['🕊️ DOVE','dove'],['🐦 SPARROW','sparrow']]},
-  {q:'Find the PENGUIN 🐧',a:'penguin',o:[['🐧 PENGUIN','penguin'],['🦆 DUCK','duck'],['🦅 EAGLE','eagle'],['🦉 OWL','owl']]}
+  {q:'Find the PARROT',a:'parrot',o:[['🦜 PARROT','parrot'],['🦆 DUCK','duck'],['🐦 SPARROW','sparrow'],['🦉 OWL','owl']]},
+  {q:'Find the DUCK',a:'duck',o:[['🦅 EAGLE','eagle'],['🦆 DUCK','duck'],['🐓 ROOSTER','rooster'],['🦜 PARROT','parrot']]},
+  {q:'Find the OWL',a:'owl',o:[['🦢 SWAN','swan'],['🦉 OWL','owl'],['🐧 PENGUIN','penguin'],['🦚 PEACOCK','peacock']]},
+  {q:'Find the PEACOCK',a:'peacock',o:[['🦜 PARROT','parrot'],['🦚 PEACOCK','peacock'],['🕊️ DOVE','dove'],['🐦 SPARROW','sparrow']]},
+  {q:'Find the PENGUIN',a:'penguin',o:[['🐧 PENGUIN','penguin'],['🦆 DUCK','duck'],['🦅 EAGLE','eagle'],['🦉 OWL','owl']]}
  ],
  fruits: [
-  {q:'Find the APPLE 🍎',a:'apple',o:[['🍎 APPLE','apple'],['🍌 BANANA','banana'],['🍇 GRAPES','grapes'],['🥭 MANGO','mango']]},
-  {q:'Find the BANANA 🍌',a:'banana',o:[['🍊 ORANGE','orange'],['🍉 WATERMELON','watermelon'],['🍌 BANANA','banana'],['🍍 PINEAPPLE','pineapple']]},
-  {q:'Find the MANGO 🥭',a:'mango',o:[['🍓 STRAWBERRY','strawberry'],['🥭 MANGO','mango'],['🍐 PEAR','pear'],['🍒 CHERRY','cherry']]},
-  {q:'Find the GRAPES 🍇',a:'grapes',o:[['🍇 GRAPES','grapes'],['🍎 APPLE','apple'],['🍋 LEMON','lemon'],['🥝 KIWI','kiwi']]},
-  {q:'Find the WATERMELON 🍉',a:'watermelon',o:[['🍍 PINEAPPLE','pineapple'],['🍉 WATERMELON','watermelon'],['🍑 PEACH','peach'],['🍊 ORANGE','orange']]}
+  {q:'Find the APPLE',a:'apple',o:[['🍎 APPLE','apple'],['🍌 BANANA','banana'],['🍇 GRAPES','grapes'],['🥭 MANGO','mango']]},
+  {q:'Find the BANANA',a:'banana',o:[['🍊 ORANGE','orange'],['🍉 WATERMELON','watermelon'],['🍌 BANANA','banana'],['🍍 PINEAPPLE','pineapple']]},
+  {q:'Find the MANGO',a:'mango',o:[['🍓 STRAWBERRY','strawberry'],['🥭 MANGO','mango'],['🍐 PEAR','pear'],['🍒 CHERRY','cherry']]},
+  {q:'Find the GRAPES',a:'grapes',o:[['🍇 GRAPES','grapes'],['🍎 APPLE','apple'],['🍋 LEMON','lemon'],['🥝 KIWI','kiwi']]},
+  {q:'Find the WATERMELON',a:'watermelon',o:[['🍍 PINEAPPLE','pineapple'],['🍉 WATERMELON','watermelon'],['🍑 PEACH','peach'],['🍊 ORANGE','orange']]}
  ],
  fish: [
-  {q:'Find the FISH 🐟',a:'fish',o:[['🐟 FISH','fish'],['🦀 CRAB','crab'],['🐙 OCTOPUS','octopus'],['🐢 TURTLE','turtle']]},
-  {q:'Find the SHARK 🦈',a:'shark',o:[['🐬 DOLPHIN','dolphin'],['🦈 SHARK','shark'],['🐠 TROPICAL FISH','tropical fish'],['🦀 CRAB','crab']]},
-  {q:'Find the CLOWNFISH 🐠',a:'clownfish',o:[['🐙 OCTOPUS','octopus'],['🐠 CLOWNFISH','clownfish'],['🦈 SHARK','shark'],['🐢 TURTLE','turtle']]},
-  {q:'Find the DOLPHIN 🐬',a:'dolphin',o:[['🐬 DOLPHIN','dolphin'],['🦀 CRAB','crab'],['🐟 FISH','fish'],['🦈 SHARK','shark']]},
-  {q:'Find the OCTOPUS 🐙',a:'octopus',o:[['🐢 TURTLE','turtle'],['🐠 CLOWNFISH','clownfish'],['🐙 OCTOPUS','octopus'],['🦀 CRAB','crab']]}
+  {q:'Find the FISH',a:'fish',o:[['🐟 FISH','fish'],['🦀 CRAB','crab'],['🐙 OCTOPUS','octopus'],['🐢 TURTLE','turtle']]},
+  {q:'Find the SHARK',a:'shark',o:[['🐬 DOLPHIN','dolphin'],['🦈 SHARK','shark'],['🐠 TROPICAL FISH','tropical fish'],['🦀 CRAB','crab']]},
+  {q:'Find the CLOWNFISH',a:'clownfish',o:[['🐙 OCTOPUS','octopus'],['🐠 CLOWNFISH','clownfish'],['🦈 SHARK','shark'],['🐢 TURTLE','turtle']]},
+  {q:'Find the DOLPHIN',a:'dolphin',o:[['🐬 DOLPHIN','dolphin'],['🦀 CRAB','crab'],['🐟 FISH','fish'],['🦈 SHARK','shark']]},
+  {q:'Find the OCTOPUS',a:'octopus',o:[['🐢 TURTLE','turtle'],['🐠 CLOWNFISH','clownfish'],['🐙 OCTOPUS','octopus'],['🦀 CRAB','crab']]}
  ],
 };
 let toddlerGame='',toddlerRound=0,toddlerScore=0,toddlerAnswered=false,toddlerOrder=[];
