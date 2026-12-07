@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c63ff">
+<title>BrightBrains — Kids Learning Arcade</title>
+<style>
+:root{--ink:#20234a;--muted:#707594;--purple:#6c63ff;--pink:#ff7aa8;--mint:#54d6b2;--yellow:#ffd166;--sky:#70c8ff;--paper:#f7f8ff;--white:#fff;--shadow:0 12px 35px #30346b12}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid #eceeff}
+.nav{max-width:1160px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-size:1.45rem;font-weight:950;letter-spacing:-1px}.brand span{color:var(--purple)}
+nav{display:flex;gap:22px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.94rem}
+.pill{border:0;border-radius:999px;background:var(--purple);color:white;padding:11px 18px;font-weight:800;cursor:pointer}
+main{max-width:1160px;margin:auto;padding:25px 22px 60px}
+.hero{background:linear-gradient(115deg,#eeeaff,#e6f8ff 58%,#e6fff5);border-radius:30px;padding:42px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;overflow:hidden;min-height:270px}
+.eyebrow{color:#635be7;font-weight:900;text-transform:uppercase;letter-spacing:1.5px;font-size:.76rem}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.03;letter-spacing:-2px;margin:12px 0}.hero p{color:#646b8e;max-width:520px;font-size:1.08rem;line-height:1.6}
+.hero-art{font-size:8rem;text-align:center;filter:drop-shadow(0 12px 10px #9b8cff33);transform:rotate(-7deg)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.secondary{background:#fff;color:var(--purple);border:2px solid #e4e1ff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 32px}
+.stat{background:#fff;padding:17px 20px;border-radius:18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:13px}
+.stat b{display:block;font-size:1.25rem}.stat small{color:var(--muted);font-weight:650}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 17px}.section-head h2{margin:0;font-size:1.7rem;letter-spacing:-.7px}.section-head p{margin:5px 0 0;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #e4e6f4;background:#fff;color:var(--muted);border-radius:99px;padding:8px 14px;font-weight:800;cursor:pointer}.filter.active{background:#eeeaff;color:#5d55e9;border-color:#d9d4ff}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.game{background:#fff;border-radius:22px;padding:18px;box-shadow:var(--shadow);transition:.2s;cursor:pointer;border:2px solid transparent;min-height:210px}
+.game:hover{transform:translateY(-4px);border-color:#dedaff}
+.game-top{display:flex;justify-content:space-between;align-items:center}.emoji{width:65px;height:65px;border-radius:19px;display:grid;place-items:center;font-size:2.2rem}
+.tag{font-size:.72rem;font-weight:900;padding:6px 10px;border-radius:99px;background:#f1f0ff;color:#655de9}
+.game h3{margin:14px 0 5px;font-size:1.15rem}.game p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}.game-foot{display:flex;justify-content:space-between;margin-top:15px;color:#777d9d;font-size:.8rem;font-weight:800}
+.banner{margin-top:32px;border-radius:24px;background:#24264f;color:white;padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px}.banner p{color:#c9cbea;margin:6px 0 0}.banner .pill{background:var(--yellow);color:#4b3b00}
+footer{text-align:center;color:#858aa6;padding:25px;font-size:.85rem}
+.modal{position:fixed;inset:0;background:#17193699;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal.show{display:flex}
+.dialog{background:#fff;border-radius:25px;padding:25px;width:min(520px,100%);box-shadow:0 25px 70px #10122d55;position:relative}
+.close{position:absolute;right:16px;top:13px;border:0;background:#f1f2fa;border-radius:50%;width:34px;height:34px;font-size:1.1rem;cursor:pointer}
+.dialog h2{margin:3px 40px 8px 0}.muted{color:var(--muted)}.play-area{background:#f6f5ff;border-radius:18px;padding:20px;margin:17px 0;text-align:center}
+.question{font-size:2rem;font-weight:950;margin:10px}.answer-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.answer{border:2px solid #e1defe;background:#fff;color:#4f49c7;border-radius:13px;padding:12px 18px;font-size:1.1rem;font-weight:900;cursor:pointer;min-width:70px}
+.answer:hover{background:#eeecff}.feedback{font-weight:900;min-height:25px;margin-top:12px}
+input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:inherit;width:150px;text-align:center}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:15px auto}.memory-card{border:0;border-radius:12px;background:#766df3;color:white;font-size:1.7rem;aspect-ratio:1;cursor:pointer}.memory-card.revealed{background:#e8f8f3;color:#253d4b}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:30px}.hero-art{font-size:5rem;grid-row:1}.games{grid-template-columns:repeat(2,1fr)}nav{display:none}}
+@media(max-width:540px){main{padding:16px}.hero{padding:24px;border-radius:22px}.hero-art{font-size:4rem}.stats{gap:8px}.stat{padding:12px;gap:7px}.stat b{font-size:1rem}.stat small{font-size:.7rem}.games{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.banner{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="brand">🌈 Bright<span>Brains</span></div><nav><a href="#games">Games</a><a href="#progress">My progress</a><a href="#about">For families</a></nav><button class="pill" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Play now ✨</button></div></header>
+<main>
+<section class="hero">
+ <div><div class="eyebrow">Learn • Play • Grow</div><h1>Big learning.<br>Little adventures.</h1><p>Build your brain power with fun games in maths, words, memory and puzzles. Every level is a new little victory!</p><div class="actions"><button class="pill" onclick="startGame('math')">Start playing 🚀</button><button class="pill secondary" onclick="document.querySelector('#games').scrollIntoView({behavior:'smooth'})">Explore games</button></div></div>
+ <div class="hero-art" aria-hidden="true">🧠🎮⭐</div>
+</section>
+<section class="stats" id="progress">
+ <div class="stat"><span style="font-size:1.8rem">🏆</span><div><b id="points">0 stars</b><small>Total points earned</small></div></div>
+ <div class="stat"><span style="font-size:1.8rem">🎯</span><div><b id="played">0 games</b><small>Games completed</small></div></div>
+ <div class="stat"><span style="font-size:1.8rem">🌱</span><div><b>Level 1</b><small>Keep growing!</small></div></div>
+</section>
+<section id="games">
+ <div class="section-head"><div><h2>Choose your adventure</h2><p>Pick a game and give your brain a workout.</p></div><div class="filters"><button class="filter active" data-filter="all">All games</button><button class="filter" data-filter="math">Math</button><button class="filter" data-filter="words">Words</button><button class="filter" data-filter="puzzle">Puzzles</button></div></div>
+ <div class="games">
+  <article class="game" data-category="math" onclick="startGame('math')"><div class="game-top"><div class="emoji" style="background:#fff3d7">➕</div><span class="tag">MATH</span></div><h3>Math Mission</h3><p>Solve quick number challenges and become a maths hero.</p><div class="game-foot"><span>⭐ Beginner</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="words" onclick="startGame('spelling')"><div class="game-top"><div class="emoji" style="background:#e7f7ff">🔤</div><span class="tag">WORDS</span></div><h3>Word Wizard</h3><p>Spell everyday words and grow your vocabulary.</p><div class="game-foot"><span>⭐ Beginner</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="puzzle" onclick="startGame('memory')"><div class="game-top"><div class="emoji" style="background:#f1eaff">🧩</div><span class="tag">PUZZLE</span></div><h3>Memory Match</h3><p>Flip the cards and find all the matching pairs.</p><div class="game-foot"><span>⭐ Easy</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="math" onclick="startGame('times')"><div class="game-top"><div class="emoji" style="background:#e6fff5">✖️</div><span class="tag">MATH</span></div><h3>Times Table Trek</h3><p>Practice multiplication with fun number questions.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="words" onclick="startGame('synonym')"><div class="game-top"><div class="emoji" style="background:#ffeaf1">💬</div><span class="tag">WORDS</span></div><h3>Word Twins</h3><p>Find words with similar meanings and sharpen your language skills.</p><div class="game-foot"><span>⭐ Beginner</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="puzzle" onclick="startGame('pattern')"><div class="game-top"><div class="emoji" style="background:#e8f0ff">🔷</div><span class="tag">PUZZLE</span></div><h3>Pattern Planet</h3><p>Spot what comes next in colourful patterns.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
+ </div>
+</section>
+<section class="banner" id="about"><div><h2 style="margin:0">Learning is better together! 💜</h2><p>Play with a grown-up, take breaks, and celebrate every try.</p></div><button class="pill" onclick="alert('Great job showing up to learn! ⭐')">Celebrate learning</button></section>
+</main>
+<footer>Made for curious kids · BrightBrains Learning Arcade · A demo learning site</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="dialog"><button class="close" onclick="closeGame()" aria-label="Close">×</button><div class="eyebrow">YOUR MINI CHALLENGE</div><h2 id="gameTitle">Math Mission</h2><p class="muted" id="gameDesc">Have fun and try your best!</p><div class="play-area" id="playArea"></div><div style="display:flex;justify-content:space-between;align-items:center"><span class="muted" id="scoreText">Stars: 0</span><button class="pill" onclick="nextQuestion()" id="nextBtn">Next question →</button></div></div></div>
+<script>
+let stars=0, completed=0, current='math', answer=null, localScore=0, memoryFirst=null, memoryLock=false, matches=0;
+const $=s=>document.querySelector(s);
+function updateStats(){ $('#points').textContent=stars+' stars';$('#played').textContent=completed+' games'; }
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.game').forEach(c=>c.style.display=btn.dataset.filter==='all'||c.dataset.category===btn.dataset.filter?'block':'none')}));
+function startGame(type){current=type;localScore=0;matches=0;$('#scoreText').textContent='Stars: 0';$('#nextBtn').style.display='inline-block';$('#modal').classList.add('show');renderGame()}
+function closeGame(){if(localScore>0)completed++;updateStats();$('#modal').classList.remove('show')}
+function renderGame(){
+ const area=$('#playArea');$('#nextBtn').textContent='Next question →';$('#nextBtn').style.display='inline-block';
+ const titles={math:'Math Mission',spelling:'Word Wizard',memory:'Memory Match',times:'Times Table Trek',synonym:'Word Twins',pattern:'Pattern Planet'};
+ const desc={math:'Choose the correct answer.',spelling:'Type the missing word.',memory:'Find all matching pairs.',times:'Solve the multiplication question.',synonym:'Choose a word with a similar meaning.',pattern:'What comes next in the pattern?'};
+ $('#gameTitle').textContent=titles[current];$('#gameDesc').textContent=desc[current];
+ if(current==='memory'){renderMemory();return}
+ let q='',opts=[],correct;
+ if(current==='math'||current==='times'){let a=1+Math.floor(Math.random()*(current==='times'?12:20)),b=1+Math.floor(Math.random()*(current==='times'?10:20));let op=current==='times'?'×':'+';correct=current==='times'?a*b:a+b;q=`${a} ${op} ${b} = ?`;opts=[correct,correct+2,Math.max(0,correct-3),correct+5].sort(()=>Math.random()-.5)}
+ if(current==='spelling'){let words=['planet','garden','friend','rainbow','pencil','rabbit','school','orange'];let word=words[Math.floor(Math.random()*words.length)];correct=word;q=`Spell this word: <b>${word.toUpperCase()}</b>`;area.innerHTML=`<div class="question" style="font-size:1.3rem">${q}</div><input id="typed" type="text" autocomplete="off" placeholder="Your answer"><div style="margin-top:12px"><button class="pill" onclick="checkTyped('${word}')">Check answer</button></div><div class="feedback" id="feedback"></div>`;return}
+ if(current==='synonym'){let data=[['happy',['sad','glad','angry','tired'],'glad'],['small',['tiny','huge','loud','fast'],'tiny'],['quick',['slow','rapid','quiet','late'],'rapid'],['smart',['clever','sleepy','empty','soft'],'clever']][Math.floor(Math.random()*4)];q=`A word similar to <b>${data[0]}</b> is…`;opts=data[1];correct=data[2]}
+ if(current==='pattern'){let n=Math.floor(Math.random()*5)+2;correct=n+2;q=`🔴 🔵 🔴 🔵 🔴 ?`;opts=['🔴','🔵','🟢','🟡'];correct='🔵'}
+ answer=correct;area.innerHTML=`<div class="question">${q}</div><div class="answer-row">${opts.map(o=>`<button class="answer" onclick="checkAnswer(this,${JSON.stringify(o)})">${o}</button>`).join('')}</div><div class="feedback" id="feedback"></div>`;
+}
+function checkAnswer(btn,val){if($('#feedback').textContent)return;let ok=String(val)===String(answer);$('#feedback').textContent=ok?'🌟 Brilliant! That is correct!':'💛 Nice try! The answer is '+answer+'.';$('#feedback').style.color=ok?'#15966f':'#b36b20';if(ok){localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats()}document.querySelectorAll('.answer').forEach(b=>b.disabled=true)}
+function checkTyped(word){if($('#feedback').textContent)return;let val=$('#typed').value.trim().toLowerCase();let ok=val===word;$('#feedback').textContent=ok?'🌟 Excellent spelling!':'💛 Good try! The correct spelling is '+word+'.';$('#feedback').style.color=ok?'#15966f':'#b36b20';if(ok){localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats()}}
+function nextQuestion(){renderGame()}
+function renderMemory(){let icons=['🐸','🚀','🍎','🐼','🌈','⚽'];let cards=[...icons,...icons].sort(()=>Math.random()-.5);$('#playArea').innerHTML='<p>Tap two cards to find a matching pair.</p><div class="memory-grid">'+cards.map((v,i)=>`<button class="memory-card" data-v="${v}" onclick="flipCard(this)">${'❔'}</button>`).join('')+'</div><div class="feedback" id="feedback"></div>';memoryFirst=null;memoryLock=false;matches=0;$('#nextBtn').style.display='none'}
+function flipCard(card){if(memoryLock||card.classList.contains('revealed'))return;card.classList.add('revealed');card.textContent=card.dataset.v;if(!memoryFirst){memoryFirst=card;return}if(memoryFirst.dataset.v===card.dataset.v){matches++;localScore++;stars++;$('#scoreText').textContent='Stars: '+localScore;updateStats();memoryFirst=null;if(matches===6){$('#feedback').textContent='🏆 You found every pair! Amazing memory!';$('#nextBtn').style.display='inline-block'}}else{memoryLock=true;let first=memoryFirst;setTimeout(()=>{first.classList.remove('revealed');first.textContent='❔';card.classList.remove('revealed');card.textContent='❔';memoryFirst=null;memoryLock=false},700)}}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeGame()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+updateStats();
+</script>
+</body></html>
