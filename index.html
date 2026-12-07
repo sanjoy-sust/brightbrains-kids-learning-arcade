@@ -407,11 +407,11 @@ const toddlerSets = {
   {q:'How many bananas?',a:'2',o:[['🍌🍌','2'],['🍌🍌🍌','3'],['🍌','1'],['🍌🍌🍌🍌','4']]}
  ],
  match: [
-  {q:'Find the picture that matches the word',a:'bear',o:[['🐻','bear'],['🐸','frog'],['🐱','cat'],['🐶','dog']]},
-  {q:'Find the picture that matches the word',a:'berry',o:[['🍎','apple'],['🍓','berry'],['🍌','banana'],['🍇','grapes']]},
-  {q:'Find the picture that matches the word',a:'car',o:[['🚌','bus'],['🚲','bike'],['🚗','car'],['🚂','train']]},
-  {q:'Find the picture that matches the word',a:'sun',o:[['🌙','moon'],['⭐','star'],['🌈','rainbow'],['🌞','sun']]},
-  {q:'Find the picture that matches the word',a:'fish',o:[['🐢','turtle'],['🐟','fish'],['🐙','octopus'],['🦀','crab']]}
+  {q:'Find the picture of a BEAR',a:'bear',o:[['🐻','bear'],['🐸','frog'],['🐱','cat'],['🐶','dog']]},
+  {q:'Find the picture of a STRAWBERRY',a:'strawberry',o:[['🍎','apple'],['🍓','strawberry'],['🍌','banana'],['🍇','grapes']]},
+  {q:'Find the picture of a CAR',a:'car',o:[['🚌','bus'],['🚲','bike'],['🚗','car'],['🚂','train']]},
+  {q:'Find the picture of the SUN',a:'sun',o:[['🌙','moon'],['⭐','star'],['🌈','rainbow'],['🌞','sun']]},
+  {q:'Find the picture of a FISH',a:'fish',o:[['🐢','turtle'],['🐟','fish'],['🐙','octopus'],['🦀','crab']]}
  ],
  bigsmall: [
   {q:'Tap the BIG elephant',a:'big',o:[['🐘','big'],['🐜','small']]},
@@ -506,7 +506,7 @@ function startToddler(type){
  playGameSound('tap');toddlerGame=type;toddlerRound=0;toddlerScore=0;
  $('#toddlerModal').classList.add('show');
  $('#toddlerTitle').textContent=toddlerTitles[type];
- const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',planets:'Explore the planets and learn a few fun space facts.',countdown:'Follow the numbers and help your rocket blast off!',spacefriends:'Discover the Sun, Moon, rockets and astronauts.',movingcount:'Watch the pictures move across the screen, then count them carefully.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
+ const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',planets:'Explore the planets and learn a few fun space facts.',countdown:'Follow the numbers and help your rocket blast off!',spacefriends:'Discover the Sun, Moon, rockets and astronauts.',movingcount:'Watch the pictures move across the screen, then count them carefully.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Read the word in each question, then choose the matching picture.',bigsmall:'Look at the pictures and choose.'};
  $('#toddlerDesc').textContent=descriptions[type];
  toddlerOrder=shuffleToddler(toddlerSets[type]);renderToddlerRound();
 }
