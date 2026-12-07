@@ -78,6 +78,28 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 .doodle-prompt{border:2px solid #eeeaff;background:#fff;border-radius:999px;padding:9px 13px;font-weight:800;cursor:pointer}
 @media(max-width:520px){.doodle-dialog{padding:15px}#doodleCanvas{height:42vh;min-height:210px}.doodle-color{width:38px;height:38px}}
 
+
+/* Age-wise growth adventures */
+.growth-section{margin:36px 0;padding:26px;border-radius:28px;background:linear-gradient(130deg,#f0edff,#e9faff 55%,#effff4)}
+.age-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:17px 0}
+.age-tab{border:2px solid #e1ddff;background:#fff;color:#6159d8;border-radius:999px;padding:11px 17px;font-weight:900;cursor:pointer}
+.age-tab.active{background:#6c63ff;color:#fff;border-color:#6c63ff}
+.growth-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.growth-card{background:#fff;border:2px solid transparent;border-radius:21px;padding:18px;box-shadow:var(--shadow);cursor:pointer;text-align:left;color:var(--ink);font:inherit;min-height:185px}
+.growth-card:hover,.growth-card:focus-visible{border-color:#c9c3ff;transform:translateY(-2px);outline:none}
+.growth-card .gicon{font-size:2.5rem}.growth-card h3{margin:8px 0 5px}.growth-card p{color:var(--muted);font-size:.9rem;line-height:1.45;margin:0}
+.growth-label{display:inline-block;background:#f1efff;color:#5f56d9;border-radius:99px;padding:5px 9px;font-size:.72rem;font-weight:900;margin-top:12px}
+.growth-dialog{width:min(650px,100%)}
+.growth-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px auto;max-width:500px}
+.growth-choice{background:#fff;border:3px solid #e5e2ff;border-radius:17px;padding:15px 10px;min-height:80px;font-size:1.03rem;font-weight:850;color:#34365c;cursor:pointer}
+.growth-choice:hover{border-color:#8b83ff;background:#f8f7ff}
+.growth-choice:disabled{opacity:1}
+.growth-input{width:100%!important;max-width:100%;text-align:left!important;min-height:54px}
+.growth-feedback{min-height:44px;font-weight:850;color:#16865f;text-align:center;padding:10px}
+.growth-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:750px){.growth-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.growth-section{padding:18px}.growth-grid{grid-template-columns:1fr 1fr;gap:9px}.growth-card{padding:13px;min-height:170px}.growth-choice{padding:12px 7px;font-size:.94rem}}
+
 </style>
 </head>
 <body>
@@ -124,6 +146,18 @@ input[type=text]{padding:12px;border:2px solid #e0e2f2;border-radius:12px;font:i
 <footer>Made for curious kids · BrightBrains Learning Arcade · A demo learning site</footer>
 
 
+
+<div class="modal" id="growthModal" role="dialog" aria-modal="true" aria-labelledby="growthTitle">
+ <div class="dialog growth-dialog">
+  <button class="close" onclick="closeGrowth()" aria-label="Close activity">×</button>
+  <div class="eyebrow">YOUR GROWING BRAIN</div>
+  <h2 id="growthTitle">Kindness Quest</h2>
+  <p class="muted" id="growthDesc"></p>
+  <div class="play-area" id="growthArea"></div>
+  <div class="growth-feedback" id="growthFeedback" aria-live="polite"></div>
+  <div class="growth-tools"><span class="toddler-progress" id="growthProgress"></span><button class="pill" id="growthNext" onclick="nextGrowth()" disabled>Next ⭐</button></div>
+ </div>
+</div>
 <div class="modal" id="doodleModal" role="dialog" aria-modal="true" aria-labelledby="doodleTitle">
  <div class="dialog doodle-dialog">
   <button class="close" onclick="closeDoodle()" aria-label="Close drawing game">×</button>
@@ -331,6 +365,104 @@ $('#doodleCanvas').addEventListener('pointerup',doodleEnd);
 $('#doodleCanvas').addEventListener('pointercancel',doodleEnd);
 $('#doodleModal').addEventListener('click',e=>{if(e.target.id==='doodleModal')closeDoodle()});
 window.addEventListener('resize',()=>{if($('#doodleModal').classList.contains('show'))resizeDoodleCanvas()});
+
+/* Age-appropriate habits and open-ended thinking activities */
+const growthContent={
+ '4-5':[
+  {id:'kind',icon:'💗',title:'Kindness Garden',tag:'Good habits',desc:'Practice kind and helpful choices.',items:[
+   ['A friend drops a toy. What can you do?',['Help pick it up 🤝','Laugh at them 😟'],'Helping is kind. Friends help friends! 💗'],
+   ['Someone is talking. What can you do?',['Listen and wait 👂','Shout over them 📢'],'Listening shows respect. Well done! 🌼'],
+   ['You want a toy your friend is using.',['Ask for a turn 😊','Grab it 😣'],'Asking and taking turns helps everyone play!']
+  ]},
+  {id:'routine',icon:'🪥',title:'Happy Habits',tag:'Daily routine',desc:'Choose healthy everyday habits.',items:[
+   ['Before eating, what should we do?',['Wash our hands 🧼','Play in the mud 🐾'],'Clean hands help keep us healthy!'],
+   ['After playing with toys?',['Put toys away 🧺','Leave them everywhere 🧸'],'Tidying up keeps our space safe!'],
+   ['At bedtime, what helps us rest?',['Brush teeth and read 📖','Keep playing all night 🌙'],'A calm bedtime helps our body rest!']
+  ]},
+  {id:'think',icon:'💡',title:'Little Thinker',tag:'Brainstorming',items:[
+   ['What could you build with a cardboard box?',['A pretend car 🚗','A tiny house 🏠','A rocket 🚀','All of these! 🌟'],'Wonderful ideas! A box can become anything in your imagination.'],
+   ['It is raining. What fun can you have indoors?',['Draw a picture 🎨','Build a block tower 🧱','Read a story 📚','All of these! 🌈'],'So many ideas! You are a creative thinker.'],
+   ['How can you help at home?',['Put toys away 🧸','Water a plant 🌱','Give someone a hug 🤗','All of these! 💛'],'Small helpful actions make a big difference!']
+  ]}
+ ],
+ '6-8':[
+  {id:'kind',icon:'🤝',title:'Kindness & Teamwork',tag:'Good habits',desc:'Think about friendship and respect.',items:[
+   ['A new student is alone at lunch.',['Invite them to sit with you','Ignore them','Make fun of them'],'Including someone can make them feel welcome.'],
+   ['Your team loses a game.',['Congratulate the other team','Blame a teammate','Refuse to try again'],'Good sportsmanship means being respectful, win or lose.'],
+   ['You disagree with a friend.',['Listen and explain calmly','Shout louder','Stop speaking forever'],'Listening helps people solve disagreements.']
+  ]},
+  {id:'habits',icon:'🌱',title:'Healthy Habit Builder',tag:'Daily routine',items:[
+   ['Which is a balanced after-school break?',['Water, a snack and movement','Only sweets','Screens for hours'],'A mix of food, water, movement and rest supports wellbeing.'],
+   ['You finish using your things.',['Put them back in their place','Leave a mess','Hide them'],'Putting things away builds responsibility.'],
+   ['You have homework and playtime.',['Make a simple plan','Forget the homework','Stay up very late'],'Planning helps you make time for both.']
+  ]},
+  {id:'think',icon:'🧩',title:'Creative Problem Solver',tag:'Brainstorming',items:[
+   ['Your paper bridge must hold 5 toy blocks. What could you try?',['Fold the paper like an accordion','Use a flat loose sheet','Give up immediately'],'Try different folds and test your ideas. Engineers learn by experimenting!'],
+   ['How could your class reduce waste?',['Use both sides of paper','Reuse craft materials','Make a recycling box','All are good ideas!'],'Great brainstorming! More than one idea can work.'],
+   ['A plant looks thirsty. What should you investigate?',['Check the soil','Look at its leaves','Ask what care it needs','All of these!'],'You are thinking like a scientist: observe, ask and test.']
+  ]}
+ ],
+ '9-12':[
+  {id:'character',icon:'🧭',title:'Character Challenge',tag:'Good habits',items:[
+   ['You find something that belongs to another student.',['Return it or give it to a teacher','Keep it','Ignore it'],'Integrity means doing the right thing even when nobody is watching.'],
+   ['A group project is falling behind.',['Agree on tasks and check in','Let one person do everything','Argue about blame'],'Shared responsibility and communication help teams succeed.'],
+   ['You made a mistake. What is a growth mindset response?',['Learn what went wrong and try again','Decide you cannot improve','Hide the mistake'],'Mistakes can be useful feedback for learning.']
+  ]},
+  {id:'focus',icon:'🎯',title:'Focus & Life Skills',tag:'Daily routine',items:[
+   ['You have several tasks due. What is a good first step?',['List tasks and choose a priority','Do the easiest distraction','Avoid all of them'],'Breaking work into steps makes it manageable.'],
+   ['A message online makes you uncomfortable.',['Do not reply; tell a trusted adult','Share personal details','Meet the sender alone'],'Pause, protect your privacy and talk to a trusted adult.'],
+   ['How can you build a reading habit?',['Choose a regular time and a book you enjoy','Force yourself to read all night','Wait until you feel bored'],'Small, regular practice builds a lasting habit.']
+  ]},
+  {id:'think',icon:'🚀',title:'Big Idea Lab',tag:'Brainstorming',items:[
+   ['Design a playground for everyone. What should you consider?',['Accessible paths and equipment','Different ways to play','Shade and safe surfaces','All of these!'],'Great design considers different people and their needs.'],
+   ['Your neighbourhood has too much plastic waste. What is a first step?',['Observe where waste comes from','Ask neighbours for ideas','Plan a small test project','All are useful first steps!'],'You can investigate, collaborate and test solutions.'],
+   ['Invent something to help people save water. What could you do?',['Make a leak reminder','Design a rainwater collector','Create a water-use chart','Explore all three ideas!'],'Inventors explore many possibilities before choosing one.']
+  ]}
+ ]
+};
+let growthAge='4-5',growthActivity=null,growthIndex=0,growthDone=false;
+function selectGrowthAge(age,button){
+ growthAge=age;document.querySelectorAll('.age-tab').forEach(b=>b.classList.remove('active'));button.classList.add('active');renderGrowthCards();
+}
+function renderGrowthCards(){
+ const grid=$('#growthGrid');grid.innerHTML='';
+ growthContent[growthAge].forEach(activity=>{
+  const b=document.createElement('button');b.className='growth-card';
+  b.innerHTML='<span class="gicon">'+activity.icon+'</span><h3>'+activity.title+'</h3><p>'+(activity.desc||'Explore choices and share your ideas.')+'</p><span class="growth-label">'+activity.tag+'</span>';
+  b.addEventListener('click',()=>startGrowth(activity.id));grid.appendChild(b);
+ });
+}
+function startGrowth(id){
+ growthActivity=growthContent[growthAge].find(a=>a.id===id);growthIndex=0;growthDone=false;
+ $('#growthTitle').textContent=growthActivity.icon+' '+growthActivity.title;
+ $('#growthDesc').textContent=growthActivity.desc||'Think about the situation. There can be many ways to learn and help.';
+ $('#growthModal').classList.add('show');renderGrowthQuestion();
+}
+function renderGrowthQuestion(){
+ const item=growthActivity.items[growthIndex];growthDone=false;
+ $('#growthArea').innerHTML='<p class="toddler-prompt">'+item[0]+'</p><div class="growth-choices">'+item[1].map((choice,i)=>'<button class="growth-choice" onclick="answerGrowth('+i+')">'+choice+'</button>').join('')+'</div>';
+ $('#growthFeedback').textContent='Choose an idea. There is no timer!';
+ $('#growthProgress').textContent=(growthIndex+1)+' of '+growthActivity.items.length;
+ $('#growthNext').disabled=true;$('#growthNext').textContent=growthIndex===growthActivity.items.length-1?'Finish 🌟':'Next →';
+}
+function answerGrowth(index){
+ if(growthDone)return;growthDone=true;
+ const item=growthActivity.items[growthIndex];
+ document.querySelectorAll('.growth-choice').forEach(b=>b.disabled=true);
+ $('#growthFeedback').textContent=item[2];
+ $('#growthNext').disabled=false;
+}
+function nextGrowth(){
+ if(!growthDone)return;
+ if(growthIndex<growthActivity.items.length-1){growthIndex++;renderGrowthQuestion();return}
+ $('#growthArea').innerHTML='<div style="font-size:4.5rem">🌟🌳🎉</div><p class="toddler-prompt">You practiced a super skill!</p><p>Tell someone one thing you learned today.</p><button class="pill" onclick="startGrowth(growthActivity.id)">Play again</button>';
+ $('#growthFeedback').textContent='Keep being curious, kind and brave!';
+ $('#growthProgress').textContent='Activity complete';$('#growthNext').disabled=true;
+}
+function closeGrowth(){$('#growthModal').classList.remove('show')}
+$('#growthModal').addEventListener('click',e=>{if(e.target.id==='growthModal')closeGrowth()});
+renderGrowthCards();
+
 
 
 </script>
