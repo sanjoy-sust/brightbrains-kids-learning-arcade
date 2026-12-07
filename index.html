@@ -162,6 +162,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #5148d8;outline-offset:3p
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+/* Animated counting game */
+.moving-count-stage{position:relative;overflow:hidden;height:150px;max-width:100%;margin:12px auto 18px;border:2px dashed #c9c4ff;border-radius:18px;background:linear-gradient(180deg,#eaf8ff,#f7f1ff);display:flex;align-items:center}
+.moving-count-lane{display:flex;align-items:center;gap:clamp(8px,3vw,22px);white-space:nowrap;min-width:max-content;padding:0 12px;animation:movingCountTravel 8s linear infinite}
+.moving-count-item{display:inline-grid;place-items:center;width:58px;height:70px;font-size:clamp(2.1rem,6vw,3.1rem);filter:drop-shadow(0 4px 3px #48508022);animation:movingCountBob 1.2s ease-in-out infinite alternate}
+.moving-count-item:nth-child(even){animation-delay:.25s}
+.moving-count-item:nth-child(3n){animation-delay:.5s}
+@keyframes movingCountTravel{from{transform:translateX(0)}to{transform:translateX(-18%)}}
+@keyframes movingCountBob{from{translate:0 5px}to{translate:0 -7px}}
+.moving-count-hint{font-size:.9rem;color:#737995;font-weight:750;margin:0 0 8px}
+@media(prefers-reduced-motion:reduce){.moving-count-lane,.moving-count-item{animation:none!important}}
+
 /* Professional game polish and consistent interaction states */
 :root{--ink:#20243f;--muted:#69718b;--purple:#6257e8;--purple-dark:#4e43cb;--paper:#f5f7fc;--shadow:0 14px 36px rgba(35,42,85,.08)}
 body{font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(ellipse at 12% 0%,#f0edff 0,transparent 36%),radial-gradient(ellipse at 95% 18%,#eafaff 0,transparent 30%),var(--paper)}
@@ -238,6 +249,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <button class="toddler-card" onclick="startToddler('shapes')"><span class="picture">🔺</span><strong>Shape Safari</strong><small>Meet the shapes</small></button>
   <button class="toddler-card" onclick="startToddler('animals')"><span class="picture">🐶</span><strong>Animal Friends</strong><small>Find the animal</small></button>
   <button class="toddler-card" onclick="startToddler('count')"><span class="picture">🍎</span><strong>Count with Me</strong><small>Count 1, 2, 3</small></button>
+  <button class="toddler-card" onclick="startToddler('movingcount')"><span class="picture">🦋</span><strong>Moving Count</strong><small>Count the moving pictures</small></button>
   <button class="toddler-card" onclick="startToddler('match')"><span class="picture">🧩</span><strong>Picture Pairs</strong><small>Find the same picture</small></button>
   <button class="toddler-card" onclick="startToddler('bigsmall')"><span class="picture">🐘</span><strong>Big or Small?</strong><small>Look and choose</small></button>
 
@@ -474,22 +486,35 @@ const toddlerSets = {
   {q:'What can an astronaut use to look at faraway stars?',a:'telescope',o:[['🔭 TELESCOPE','telescope'],['🍴 FORK','fork'],['🧸 TOY','toy'],['🪁 KITE','kite']]},
   {q:'What is the Moon?',a:'natural satellite',o:[['A PLANET','planet'],['A NATURAL SATELLITE','natural satellite'],['A ROCKET','rocket'],['A STAR','star']]}
  ],
+ movingcount: [
+  {q:'How many butterflies are flying?',a:'3',movingEmoji:'🦋',movingCount:3,o:[['1','1'],['3','3'],['2','2'],['4','4']]},
+  {q:'How many rockets are zooming by?',a:'2',movingEmoji:'🚀',movingCount:2,o:[['3','3'],['1','1'],['2','2'],['4','4']]},
+  {q:'How many stars are twinkling?',a:'4',movingEmoji:'⭐',movingCount:4,o:[['2','2'],['5','5'],['4','4'],['3','3']]},
+  {q:'How many fish are swimming?',a:'5',movingEmoji:'🐠',movingCount:5,o:[['4','4'],['5','5'],['2','2'],['3','3']]},
+  {q:'How many little birds are flying?',a:'1',movingEmoji:'🐦',movingCount:1,o:[['2','2'],['1','1'],['3','3'],['4','4']]},
+  {q:'How many colorful balloons are floating?',a:'3',movingEmoji:'🎈',movingCount:3,o:[['4','4'],['2','2'],['3','3'],['1','1']]},
+  {q:'How many happy bees are buzzing?',a:'2',movingEmoji:'🐝',movingCount:2,o:[['1','1'],['4','4'],['2','2'],['3','3']]},
+  {q:'How many moons are drifting by?',a:'4',movingEmoji:'🌙',movingCount:4,o:[['3','3'],['4','4'],['1','1'],['5','5']]},
+  {q:'How many cars are moving along?',a:'5',movingEmoji:'🚗',movingCount:5,o:[['2','2'],['4','4'],['5','5'],['3','3']]},
+  {q:'How many cute ladybugs are crawling?',a:'3',movingEmoji:'🐞',movingCount:3,o:[['1','1'],['3','3'],['5','5'],['2','2']]}
+ ],
 };
 let toddlerGame='',toddlerRound=0,toddlerScore=0,toddlerAnswered=false,toddlerOrder=[];
-const toddlerTitles={spelling:'Spelling Stars',birds:'Bird Buddies',fruits:'Fruit Basket',fish:'Underwater Friends',planets:'Planet Explorer',countdown:'Rocket Countdown',spacefriends:'Space Friends',colors:'Color Pop',shapes:'Shape Safari',animals:'Animal Friends',count:'Count with Me',match:'Picture Pairs',bigsmall:'Big or Small?'};
+const toddlerTitles={spelling:'Spelling Stars',birds:'Bird Buddies',fruits:'Fruit Basket',fish:'Underwater Friends',planets:'Planet Explorer',countdown:'Rocket Countdown',spacefriends:'Space Friends',movingcount:'Moving Count',colors:'Color Pop',shapes:'Shape Safari',animals:'Animal Friends',count:'Count with Me',match:'Picture Pairs',bigsmall:'Big or Small?'};
 function shuffleToddler(list){return [...list].sort(()=>Math.random()-.5)}
 function startToddler(type){
  playGameSound('tap');toddlerGame=type;toddlerRound=0;toddlerScore=0;
  $('#toddlerModal').classList.add('show');
  $('#toddlerTitle').textContent=toddlerTitles[type];
- const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',planets:'Explore the planets and learn a few fun space facts.',countdown:'Follow the numbers and help your rocket blast off!',spacefriends:'Discover the Sun, Moon, rockets and astronauts.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
+ const descriptions={spelling:'Look at the picture and choose the correct spelling. Tap Hear it to listen.',birds:'Meet birds and learn their names. Tap Hear it to listen.',fruits:'Discover colorful fruits and learn their names.',fish:'Meet underwater friends and learn their names.',planets:'Explore the planets and learn a few fun space facts.',countdown:'Follow the numbers and help your rocket blast off!',spacefriends:'Discover the Sun, Moon, rockets and astronauts.',movingcount:'Watch the pictures move across the screen, then count them carefully.',colors:'Look at the color and tap the matching button.',shapes:'Let’s find a shape!',animals:'Can you find this animal?',count:'Look carefully. How many can you see?',match:'Find the same picture.',bigsmall:'Look at the pictures and choose.'};
  $('#toddlerDesc').textContent=descriptions[type];
  toddlerOrder=shuffleToddler(toddlerSets[type]);renderToddlerRound();
 }
 function renderToddlerRound(){
  toddlerAnswered=false;
  const item=toddlerOrder[toddlerRound];
- $('#toddlerArea').innerHTML='<p class="toddler-prompt">'+item.q+'</p>'+(['spelling','birds','fruits','fish'].includes(toddlerGame)?'<button class="shape-tool" onclick="speakToddlerWord()">🔊 Hear it</button>':'')+'<div class="toddler-options">'+shuffleToddler(item.o).map(opt=>'<button class="toddler-option" aria-label="Choose '+opt[1]+'" onclick="chooseToddler(this,\''+opt[1]+'\')">'+opt[0]+'</button>').join('')+'</div>';
+ const movingScene=toddlerGame==='movingcount'?'<p class="moving-count-hint">Watch them go by, then choose the number.</p><div class="moving-count-stage" role="img" aria-label="'+item.movingCount+' moving '+item.movingEmoji+'"><div class="moving-count-lane">'+Array.from({length:item.movingCount},()=>'<span class="moving-count-item">'+item.movingEmoji+'</span>').join('')+'</div></div>':'';
+ $('#toddlerArea').innerHTML='<p class="toddler-prompt">'+item.q+'</p>'+movingScene+(['spelling','birds','fruits','fish'].includes(toddlerGame)?'<button class="shape-tool" onclick="speakToddlerWord()">🔊 Hear it</button>':'')+'<div class="toddler-options">'+shuffleToddler(item.o).map(opt=>'<button class="toddler-option" aria-label="Choose '+opt[1]+'" onclick="chooseToddler(this,\''+opt[1]+'\')">'+opt[0]+'</button>').join('')+'</div>';
  $('#toddlerFeedback').textContent='';
  $('#toddlerProgress').textContent=(toddlerRound+1)+' of '+toddlerOrder.length+' ⭐ '+toddlerScore+' stars';
  $('#toddlerNext').disabled=true;$('#toddlerNext').textContent=toddlerRound===toddlerOrder.length-1?'Finish 🎉':'Next ⭐';
