@@ -265,6 +265,16 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .block-piece-dot.empty{background:transparent}
 .block-help{font-size:.9rem;color:#69718b;text-align:center;line-height:1.45}
 @media(max-width:430px){.block-board{gap:4px;padding:6px}.block-pieces{gap:6px}.block-piece{min-height:78px;padding:6px}.block-piece-shape{grid-template-columns:repeat(3,13px);gap:3px}.block-piece-dot{width:13px;height:13px}}
+
+/* Number Slide: accessible 15-tile sliding puzzle */
+.number-dialog{width:min(540px,100%)}
+.number-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(100%,390px);margin:18px auto;padding:9px;border-radius:19px;background:#e9eaf6}
+.number-tile{aspect-ratio:1;border:0;border-radius:13px;background:linear-gradient(145deg,#8178f4,#5b51d9);color:#fff;font-size:clamp(1.25rem,5vw,2rem);font-weight:950;box-shadow:0 4px 9px #5148c533;cursor:pointer}
+.number-tile:disabled{background:transparent;box-shadow:none;cursor:default}
+.number-tile:not(:disabled):hover{transform:translateY(-2px);background:linear-gradient(145deg,#948cff,#655be5)}
+.number-stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:900;color:#626987}
+.number-help{text-align:center;color:#69718b;line-height:1.45;font-size:.92rem}
+@media(max-width:430px){.number-board{gap:6px;padding:7px}.number-tile{border-radius:10px}}
 </style>
 </head>
 <body>
@@ -318,6 +328,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <article class="game" data-category="words" onclick="startGame('synonym')"><div class="game-top"><div class="emoji" style="background:#ffeaf1">💬</div><span class="tag">WORDS</span></div><h3>Word Twins</h3><p>Find words with similar meanings and sharpen your language skills.</p><div class="game-foot"><span>⭐ Beginner</span><span>▶ Play</span></div></article>
   <article class="game" data-category="puzzle" onclick="startGame('pattern')"><div class="game-top"><div class="emoji" style="background:#e8f0ff">🔷</div><span class="tag">PUZZLE</span></div><h3>Pattern Planet</h3><p>Spot what comes next in colourful patterns.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
   <article class="game" data-category="puzzle" onclick="openBlockPuzzle()"><div class="game-top"><div class="emoji" style="background:#e8fff5">🧱</div><span class="tag">PUZZLE</span></div><h3>Block Garden</h3><p>Fit colourful blocks, complete lines and grow your garden.</p><div class="game-foot"><span>⭐ Easy</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="puzzle" onclick="openNumberPuzzle()"><div class="game-top"><div class="emoji" style="background:#fff0df">🔢</div><span class="tag">PUZZLE</span></div><h3>Number Slide</h3><p>Slide the numbered tiles into the right order, from 1 to 15.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
  </div>
 </section>
 <section class="banner" id="about"><div><h2 style="margin:0">Learning is better together! 💜</h2><p>Play with a grown-up, take breaks, and celebrate every try.</p></div><button class="pill" onclick="alert('Great job showing up to learn! ⭐')">Celebrate learning</button></section>
@@ -384,6 +395,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="dialog main-game-dialog"><button class="close" onclick="closeGame()" aria-label="Close">×</button><div class="eyebrow">YOUR MINI CHALLENGE</div><h2 id="gameTitle">Math Mission</h2><p class="muted" id="gameDesc">Have fun and try your best!</p><div class="main-progress"><div class="main-progress-meta"><span id="roundLabel">Question 1 of 10</span><span id="scoreText">⭐ 0 stars</span></div><div class="main-progress-track"><span id="roundProgress"></span></div></div><div class="play-area" id="playArea"></div><div class="main-game-footer"><span class="muted">Take your time — you can do it!</span><button class="pill" onclick="nextQuestion()" id="nextBtn" disabled>Next question →</button></div></div></div>
 <div class="modal" id="blockModal" role="dialog" aria-modal="true" aria-labelledby="blockTitle"><div class="dialog block-dialog"><button class="close" onclick="closeBlockPuzzle()" aria-label="Close block puzzle">×</button><div class="eyebrow">PUZZLE PLAYGROUND</div><h2 id="blockTitle">🧱 Block Garden</h2><p class="muted">Choose a block, then tap an empty square to place it. Complete a full row or column to clear it!</p><div class="block-toolbar"><strong id="blockScore">⭐ 0 points</strong><button class="shape-tool" onclick="rotateBlockPiece()">↻ Turn block</button><button class="shape-tool" onclick="resetBlockPuzzle()">New game</button></div><div id="blockBoard" class="block-board" role="group" aria-label="Six by six block puzzle board"></div><p class="block-help" id="blockHint" aria-live="polite">Pick one of the three blocks below.</p><div id="blockPieces" class="block-pieces" aria-label="Available blocks"></div><div style="text-align:center"><button class="pill" onclick="resetBlockPuzzle()">Play again 🌱</button></div></div></div>
+<div class="modal" id="numberModal" role="dialog" aria-modal="true" aria-labelledby="numberTitle"><div class="dialog number-dialog"><button class="close" onclick="closeNumberPuzzle()" aria-label="Close number puzzle">×</button><div class="eyebrow">NUMBER BRAIN TEASER</div><h2 id="numberTitle">🔢 Number Slide</h2><p class="muted">Tap a tile next to the empty space to move it. Put the numbers in order from 1 to 15!</p><div class="number-stats"><span id="numberMoves">Moves: 0</span><span id="numberStatus">Arrange the tiles ⭐</span></div><div class="number-board" id="numberBoard" role="group" aria-label="Sliding number puzzle board"></div><p class="number-help" id="numberHint" aria-live="polite">You can do it! Take your time.</p><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button class="shape-tool" onclick="shuffleNumberPuzzle()">🔀 Shuffle</button><button class="pill" onclick="resetNumberPuzzle()">New game</button></div></div></div>
 <script>
 let stars=0, completed=0, current='math', answer=null, localScore=0, memoryFirst=null, memoryLock=false, matches=0, mainRound=0, mainAnswered=false;
 const $=s=>document.querySelector(s);
@@ -649,6 +661,17 @@ function closeToddler(){$('#toddlerModal').classList.remove('show')}
 $('#toddlerModal').addEventListener('click',e=>{if(e.target.id==='toddlerModal')closeToddler()});
 
 
+
+/* Number Slide: solvable 4x4 sliding tile puzzle */
+let numberTiles=[],numberMoveCount=0,numberSolved=false;
+function numberCanMove(index){const blank=numberTiles.indexOf(0);const r=Math.floor(index/4),c=index%4,br=Math.floor(blank/4),bc=blank%4;return Math.abs(r-br)+Math.abs(c-bc)===1}
+function renderNumberPuzzle(){const board=document.querySelector('#numberBoard');board.innerHTML='';numberTiles.forEach((value,index)=>{const tile=document.createElement('button');tile.type='button';tile.className='number-tile';tile.textContent=value||'';tile.disabled=!value||numberSolved||!numberCanMove(index);tile.setAttribute('aria-label',value?'Move tile '+value:'Empty space');tile.addEventListener('click',()=>moveNumberTile(index));board.appendChild(tile)});document.querySelector('#numberMoves').textContent='Moves: '+numberMoveCount;document.querySelector('#numberStatus').textContent=numberSolved?'Puzzle solved! 🎉':'Arrange the tiles ⭐'}
+function moveNumberTile(index){if(numberSolved||!numberCanMove(index))return;const blank=numberTiles.indexOf(0);[numberTiles[index],numberTiles[blank]]=[numberTiles[blank],numberTiles[index]];numberMoveCount++;numberSolved=numberTiles.every((v,i)=>v===(i===15?0:i+1));renderNumberPuzzle();if(numberSolved){document.querySelector('#numberHint').textContent='Amazing! You arranged all 15 numbers in '+numberMoveCount+' moves! 🏆';playGameSound('finish')}else{document.querySelector('#numberHint').textContent='Nice move! Keep going. 🌟';playGameSound('tap')}}
+function shuffleNumberPuzzle(){numberTiles=Array.from({length:15},(_,i)=>i+1).concat(0);let previousBlank=-1;for(let step=0;step<220;step++){const blank=numberTiles.indexOf(0),r=Math.floor(blank/4),c=blank%4,neighbors=[];if(r>0)neighbors.push(blank-4);if(r<3)neighbors.push(blank+4);if(c>0)neighbors.push(blank-1);if(c<3)neighbors.push(blank+1);const choices=neighbors.filter(i=>i!==previousBlank);const next=choices[Math.floor(Math.random()*choices.length)];[numberTiles[blank],numberTiles[next]]=[numberTiles[next],numberTiles[blank]];previousBlank=blank}numberMoveCount=0;numberSolved=false;renderNumberPuzzle();document.querySelector('#numberHint').textContent='The puzzle is shuffled and ready. Slide the tiles into order!'}
+function resetNumberPuzzle(){numberTiles=Array.from({length:15},(_,i)=>i+1).concat(0);numberMoveCount=0;numberSolved=false;shuffleNumberPuzzle()}
+function openNumberPuzzle(){document.querySelector('#numberModal').classList.add('show');resetNumberPuzzle();playGameSound('tap')}
+function closeNumberPuzzle(){document.querySelector('#numberModal').classList.remove('show')}
+document.querySelector('#numberModal').addEventListener('click',e=>{if(e.target.id==='numberModal')closeNumberPuzzle()});
 /* Block Garden: tap-to-place line-clearing puzzle */
 const blockShapes=[[[0,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0],[0,1],[1,0]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[1,1]],[[0,1],[1,0],[1,1],[1,2]]];
 let blockGrid=[],blockOptions=[],blockSelected=-1,blockPoints=0,blockRotation=0;
