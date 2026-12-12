@@ -877,7 +877,7 @@ function adaptiveQuestionData(){
  if(op==='+'){a=1+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*max);answer=a+b;explain=a+' plus '+b+' means putting '+a+' and '+b+' together. '+a+' + '+b+' = '+answer+'.'}
  else if(op==='−'){a=2+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*(a-1));answer=a-b;explain='Start with '+a+' and take away '+b+'. You have '+answer+' left.'}
  else if(op==='×'){a=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));b=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));answer=a*b;explain=a+' groups of '+b+' make '+answer+'.'}
- else{b=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));answer=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+3));a=b*answer;explain a+' divided into '+b+' equal groups gives '+answer+' in each group.'}
+ else{b=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));answer=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+3));a=b*answer;explain=a+' divided into '+b+' equal groups gives '+answer+' in each group.'}
  const choices=new Set([answer]);while(choices.size<4){const offset=1+Math.floor(Math.random()*Math.max(4,adaptiveLevel*3+2));choices.add(Math.max(0,answer+(Math.random()<.5?-offset:offset)))}
  return {prompt:a+' '+op+' '+b+' = ?',answer,choices:[...choices].sort(()=>Math.random()-.5),explain,op};
 }
