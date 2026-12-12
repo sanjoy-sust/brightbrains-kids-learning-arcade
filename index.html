@@ -275,6 +275,26 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .number-stats{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:900;color:#626987}
 .number-help{text-align:center;color:#69718b;line-height:1.45;font-size:.92rem}
 @media(max-width:430px){.number-board{gap:6px;padding:7px}.number-tile{border-radius:10px}}
+
+/* Adaptive Math Trail: placement warm-up, responsive difficulty and helpful feedback */
+.adaptive-dialog{width:min(620px,100%)}
+.adaptive-settings{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.adaptive-settings select{font:inherit;font-weight:800;color:#34365c;border:2px solid #e2defe;border-radius:12px;padding:11px;background:#fff;min-height:46px}
+.adaptive-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#69718b;font-weight:850;font-size:.9rem}
+.adaptive-track{height:10px;background:#e9eaf5;border-radius:99px;overflow:hidden;margin:9px 0 16px}
+.adaptive-track span{display:block;height:100%;width:0;background:linear-gradient(90deg,#55d5b0,#7066f5);transition:width .25s}
+.adaptive-question{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:950;margin:20px 0;color:#34365c}
+.adaptive-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:420px;margin:12px auto}
+.adaptive-option{border:2px solid #e2defe;border-radius:15px;background:#fff;color:#4f49c7;font-size:1.25rem;font-weight:950;min-height:58px;cursor:pointer}
+.adaptive-option:disabled{opacity:1}
+.adaptive-option.chosen-correct{border-color:#4bc69a;background:#eafff5;color:#167a59}
+.adaptive-option.chosen-wrong{border-color:#f2c66a;background:#fff8e7;color:#8a5a00}
+.adaptive-feedback{min-height:62px;padding:12px;border-radius:14px;background:#fff;margin:13px 0;color:#535b78;font-weight:750;line-height:1.45}
+.adaptive-feedback.good{background:#eafff5;color:#167a59}
+.adaptive-feedback.try{background:#fff8e7;color:#805b16}
+.adaptive-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.adaptive-actions button{min-height:46px}
+@media(max-width:430px){.adaptive-dialog{padding:17px}.adaptive-option{min-height:56px;font-size:1.1rem}}
 </style>
 </head>
 <body>
@@ -328,6 +348,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <article class="game" data-category="words" onclick="startGame('synonym')"><div class="game-top"><div class="emoji" style="background:#ffeaf1">💬</div><span class="tag">WORDS</span></div><h3>Word Twins</h3><p>Find words with similar meanings and sharpen your language skills.</p><div class="game-foot"><span>⭐ Beginner</span><span>▶ Play</span></div></article>
   <article class="game" data-category="puzzle" onclick="startGame('pattern')"><div class="game-top"><div class="emoji" style="background:#e8f0ff">🔷</div><span class="tag">PUZZLE</span></div><h3>Pattern Planet</h3><p>Spot what comes next in colourful patterns.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
   <article class="game" data-category="puzzle" onclick="openBlockPuzzle()"><div class="game-top"><div class="emoji" style="background:#e8fff5">🧱</div><span class="tag">PUZZLE</span></div><h3>Block Garden</h3><p>Fit colourful blocks, complete lines and grow your garden.</p><div class="game-foot"><span>⭐ Easy</span><span>▶ Play</span></div></article>
+  <article class="game" data-category="math" onclick="openAdaptiveQuest()"><div class="game-top"><div class="emoji" style="background:#e9fff4">🧠</div><span class="tag">ADAPTIVE MATH</span></div><h3>Math Trail Quest</h3><p>A clever math adventure that adjusts to your answers and gives helpful hints.</p><div class="game-foot"><span>⭐ Personalised</span><span>▶ Play</span></div></article>
   <article class="game" data-category="puzzle" onclick="openNumberPuzzle()"><div class="game-top"><div class="emoji" style="background:#fff0df">🔢</div><span class="tag">PUZZLE</span></div><h3>Number Slide</h3><p>Slide the numbered tiles into the right order, from 1 to 15.</p><div class="game-foot"><span>⭐⭐ Growing</span><span>▶ Play</span></div></article>
  </div>
 </section>
@@ -395,6 +416,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle"><div class="dialog main-game-dialog"><button class="close" onclick="closeGame()" aria-label="Close">×</button><div class="eyebrow">YOUR MINI CHALLENGE</div><h2 id="gameTitle">Math Mission</h2><p class="muted" id="gameDesc">Have fun and try your best!</p><div class="main-progress"><div class="main-progress-meta"><span id="roundLabel">Question 1 of 10</span><span id="scoreText">⭐ 0 stars</span></div><div class="main-progress-track"><span id="roundProgress"></span></div></div><div class="play-area" id="playArea"></div><div class="main-game-footer"><span class="muted">Take your time — you can do it!</span><button class="pill" onclick="nextQuestion()" id="nextBtn" disabled>Next question →</button></div></div></div>
 <div class="modal" id="blockModal" role="dialog" aria-modal="true" aria-labelledby="blockTitle"><div class="dialog block-dialog"><button class="close" onclick="closeBlockPuzzle()" aria-label="Close block puzzle">×</button><div class="eyebrow">PUZZLE PLAYGROUND</div><h2 id="blockTitle">🧱 Block Garden</h2><p class="muted">Choose a block, then tap an empty square to place it. Complete a full row or column to clear it!</p><div class="block-toolbar"><strong id="blockScore">⭐ 0 points</strong><button class="shape-tool" onclick="rotateBlockPiece()">↻ Turn block</button><button class="shape-tool" onclick="resetBlockPuzzle()">New game</button></div><div id="blockBoard" class="block-board" role="group" aria-label="Six by six block puzzle board"></div><p class="block-help" id="blockHint" aria-live="polite">Pick one of the three blocks below.</p><div id="blockPieces" class="block-pieces" aria-label="Available blocks"></div><div style="text-align:center"><button class="pill" onclick="resetBlockPuzzle()">Play again 🌱</button></div></div></div>
+<div class="modal" id="adaptiveModal" role="dialog" aria-modal="true" aria-labelledby="adaptiveTitle"><div class="dialog adaptive-dialog"><button class="close" onclick="closeAdaptiveQuest()" aria-label="Close Math Trail Quest">×</button><div class="eyebrow">YOUR PERSONAL MATH ADVENTURE</div><h2 id="adaptiveTitle">🧠 Math Trail Quest</h2><p class="muted">Start with a few warm-up questions. The trail gets easier or more challenging as you learn. No timer!</p><div class="adaptive-settings" id="adaptiveSetup"><label for="adaptiveAge"><strong>Choose your age group</strong></label><select id="adaptiveAge"><option value="4-5">Ages 4–5</option><option value="6-8" selected>Ages 6–8</option><option value="9-12">Ages 9–12</option></select><button class="pill" onclick="startAdaptiveQuest()">Start my trail 🚀</button></div><div id="adaptiveGame" hidden><div class="adaptive-meta"><span id="adaptiveRound">Warm-up 1 of 3</span><span id="adaptiveLevel">Level 1 · Gentle</span><span id="adaptiveScore">⭐ 0</span></div><div class="adaptive-track"><span id="adaptiveProgress"></span></div><div class="play-area"><div class="adaptive-question" id="adaptiveQuestion">3 + 2 = ?</div><div class="adaptive-options" id="adaptiveOptions"></div><div class="adaptive-feedback" id="adaptiveFeedback" aria-live="polite">Choose an answer. You can take your time.</div><div class="adaptive-actions"><button class="pill" id="adaptiveNext" onclick="nextAdaptiveQuestion()" disabled>Next challenge →</button></div></div></div><div id="adaptiveFinish" hidden></div></div></div>
 <div class="modal" id="numberModal" role="dialog" aria-modal="true" aria-labelledby="numberTitle"><div class="dialog number-dialog"><button class="close" onclick="closeNumberPuzzle()" aria-label="Close number puzzle">×</button><div class="eyebrow">NUMBER BRAIN TEASER</div><h2 id="numberTitle">🔢 Number Slide</h2><p class="muted">Tap a tile next to the empty space to move it. Put the numbers in order from 1 to 15!</p><div class="number-stats"><span id="numberMoves">Moves: 0</span><span id="numberStatus">Arrange the tiles ⭐</span></div><div class="number-board" id="numberBoard" role="group" aria-label="Sliding number puzzle board"></div><p class="number-help" id="numberHint" aria-live="polite">You can do it! Take your time.</p><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button class="shape-tool" onclick="shuffleNumberPuzzle()">🔀 Shuffle</button><button class="pill" onclick="resetNumberPuzzle()">New game</button></div></div></div>
 <script>
 let stars=0, completed=0, current='math', answer=null, localScore=0, memoryFirst=null, memoryLock=false, matches=0, mainRound=0, mainAnswered=false;
@@ -841,5 +863,53 @@ function clearBuildShapes(){buildItems=[];drawAllShapes();document.querySelector
 function celebrateShape(){playGameSound('finish');document.querySelector('#shapeMessage').textContent='Amazing design! You are a shape artist! 🎉'}
 function closeShapeWorkshop(){document.querySelector('#shapeModal').classList.remove('show')}
 document.querySelector('#shapeModal').addEventListener('click',e=>{if(e.target.id==='shapeModal')closeShapeWorkshop()});
+
+/* Math Trail Quest: a lightweight adaptive learning loop */
+let adaptiveAge='6-8',adaptiveRound=0,adaptiveLevel=1,adaptiveStreak=0,adaptiveScore=0,adaptiveAnswered=false,adaptiveCurrent=null,adaptivePlacement=0,adaptiveCorrect=0;
+function openAdaptiveQuest(){const m=$('#adaptiveModal');m.classList.add('show');$('#adaptiveSetup').hidden=false;$('#adaptiveGame').hidden=true;$('#adaptiveFinish').hidden=true;playGameSound('tap')}
+function closeAdaptiveQuest(){$('#adaptiveModal').classList.remove('show')}
+$('#adaptiveModal').addEventListener('click',e=>{if(e.target.id==='adaptiveModal')closeAdaptiveQuest()});
+function startAdaptiveQuest(){adaptiveAge=$('#adaptiveAge').value;adaptiveRound=0;adaptiveLevel=1;adaptiveStreak=0;adaptiveScore=0;adaptiveAnswered=false;adaptivePlacement=0;adaptiveCorrect=0;$('#adaptiveSetup').hidden=true;$('#adaptiveFinish').hidden=true;$('#adaptiveGame').hidden=false;renderAdaptiveQuestion()}
+function adaptiveQuestionData(){
+ const max=adaptiveAge==='4-5'?Math.min(10,3+adaptiveLevel*2):adaptiveAge==='6-8'?Math.min(50,5+adaptiveLevel*8):Math.min(100,10+adaptiveLevel*15);
+ const ops=adaptiveAge==='4-5'?['+','−']:adaptiveAge==='6-8'?(adaptiveLevel<2?['+','−']:['+','−','×']):(adaptiveLevel<2?['+','−','×']:['+','−','×','÷']);
+ const op=ops[Math.floor(Math.random()*ops.length)];let a,b,answer,explain;
+ if(op==='+'){a=1+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*max);answer=a+b;explain=a+' plus '+b+' means putting '+a+' and '+b+' together. '+a+' + '+b+' = '+answer+'.'}
+ else if(op==='−'){a=2+Math.floor(Math.random()*max);b=1+Math.floor(Math.random()*(a-1));answer=a-b;explain='Start with '+a+' and take away '+b+'. You have '+answer+' left.'}
+ else if(op==='×'){a=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));b=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));answer=a*b;explain=a+' groups of '+b+' make '+answer+'.'}
+ else{b=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+2));answer=2+Math.floor(Math.random()*Math.min(10,adaptiveLevel+3));a=b*answer;explain a+' divided into '+b+' equal groups gives '+answer+' in each group.'}
+ const choices=new Set([answer]);while(choices.size<4){const offset=1+Math.floor(Math.random()*Math.max(4,adaptiveLevel*3+2));choices.add(Math.max(0,answer+(Math.random()<.5?-offset:offset)))}
+ return {prompt:a+' '+op+' '+b+' = ?',answer,choices:[...choices].sort(()=>Math.random()-.5),explain,op};
+}
+function renderAdaptiveQuestion(){
+ adaptiveAnswered=false;adaptiveCurrent=adaptiveQuestionData();
+ const warm=adaptiveRound<3;
+ $('#adaptiveRound').textContent=warm?'Warm-up '+(adaptiveRound+1)+' of 3':'Challenge '+(adaptiveRound-2)+' of 7';
+ $('#adaptiveLevel').textContent='Level '+adaptiveLevel+' · '+(adaptiveLevel<2?'Gentle':adaptiveLevel<4?'Growing':'Brainy');
+ $('#adaptiveScore').textContent='⭐ '+adaptiveScore;
+ $('#adaptiveProgress').style.width=(adaptiveRound/10*100)+'%';
+ $('#adaptiveQuestion').textContent=adaptiveCurrent.prompt;
+ $('#adaptiveFeedback').className='adaptive-feedback';$('#adaptiveFeedback').textContent=warm?'Warm-up check: try your best. This helps choose your starting level.':'Choose an answer. Every try helps your brain grow!';
+ $('#adaptiveOptions').innerHTML='';
+ adaptiveCurrent.choices.forEach(n=>{const b=document.createElement('button');b.className='adaptive-option';b.textContent=n;b.setAttribute('aria-label','Answer '+n);b.addEventListener('click',()=>answerAdaptive(n,b));$('#adaptiveOptions').appendChild(b)});
+ $('#adaptiveNext').disabled=true;$('#adaptiveNext').textContent=adaptiveRound===9?'See my results 🌟':'Next challenge →';
+}
+function answerAdaptive(value,button){
+ if(adaptiveAnswered)return;adaptiveAnswered=true;
+ const correct=value===adaptiveCurrent.answer;
+ document.querySelectorAll('.adaptive-option').forEach(b=>{b.disabled=true;if(Number(b.textContent)===adaptiveCurrent.answer)b.classList.add('chosen-correct')});
+ if(correct){button.classList.add('chosen-correct');adaptiveScore+=10;adaptiveStreak++;adaptiveCorrect++;if(adaptiveStreak>=2){adaptiveLevel=Math.min(5,adaptiveLevel+1);adaptiveStreak=0}$('#adaptiveFeedback').className='adaptive-feedback good';$('#adaptiveFeedback').textContent='That’s right! 🌟 '+adaptiveCurrent.explain+(adaptiveRound<3?' Your warm-up is helping us find a great level.':' You earned 10 stars!')}
+ else{button.classList.add('chosen-wrong');adaptiveStreak=0;adaptiveLevel=Math.max(1,adaptiveLevel-1);$('#adaptiveFeedback').className='adaptive-feedback try';$('#adaptiveFeedback').textContent='Good try — let’s learn it together. The answer is '+adaptiveCurrent.answer+'. '+adaptiveCurrent.explain+' The next question will give you a little more practice.';playGameSound('try')}
+ if(adaptiveRound===2){adaptivePlacement=adaptiveLevel;$('#adaptiveFeedback').textContent+=' Your starting level is now set. Keep going!'}
+ $('#adaptiveScore').textContent='⭐ '+adaptiveScore;$('#adaptiveLevel').textContent='Next: Level '+adaptiveLevel;$('#adaptiveNext').disabled=false;playGameSound(correct?'success':'tap')
+}
+function nextAdaptiveQuestion(){
+ if(!adaptiveAnswered)return;
+ if(adaptiveRound<9){adaptiveRound++;renderAdaptiveQuestion();return}
+ $('#adaptiveGame').hidden=true;$('#adaptiveFinish').hidden=false;$('#adaptiveProgress').style.width='100%';
+ const percent=Math.round(adaptiveCorrect/10*100),badge=adaptiveCorrect>=9?'Math Star 🏆':adaptiveCorrect>=6?'Bright Thinker 🌟':'Brave Learner 💛';
+ $('#adaptiveFinish').innerHTML='<div class="play-area"><div style="font-size:4rem">🎉🧠🌈</div><h3>'+badge+'</h3><p class="toddler-prompt">You finished your Math Trail!</p><p>You answered '+adaptiveCorrect+' out of 10 correctly and earned '+adaptiveScore+' stars.</p><p class="muted">Your questions adjusted as you practised. Try again another time to keep growing your skills.</p><button class="pill" onclick="startAdaptiveQuest()">Explore another trail 🚀</button> <button class="shape-tool" onclick="closeAdaptiveQuest()">Finish</button></div>';
+ playGameSound('finish')
+}
 </script>
 </body></html>
